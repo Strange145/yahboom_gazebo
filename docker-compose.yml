@@ -1,0 +1,46 @@
+x-common: &common-config
+  build: .
+  ipc: host
+  privileged: true
+  ports:
+    - "8080:8080"
+  volumes:
+    - ./workspaces/vendor_ws:/ros2_ws/vendor_ws
+    - ./workspaces/sim_ws:/ros2_ws/sim_ws
+  stdin_open: true
+  tty: true
+  command: /start_vnc.sh
+
+services:
+  # MacBook M
+  yahboom_mac:
+    <<: *common-config
+    profiles: ["mac"]
+    container_name: yahboom_humble_mac
+    environment:
+      - DISPLAY=:1
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_SOFTWARE=1
+      - MESA_GL_VERSION_OVERRIDE=3.3
+      - SDL_AUDIODRIVER=dummy
+      - GAZEBO_MODEL_DATABASE_URI=
+
+  # Linux + NVIDIA GPU 
+  yahboom_nvidia:
+    <<: *common-config
+    profiles: ["nvidia"]
+    container_name: yahboom_humble_nvidia
+    environment:
+      - DISPLAY=:1
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - SDL_AUDIODRIVER=dummy
+      - GAZEBO_MODEL_DATABASE_URI=
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

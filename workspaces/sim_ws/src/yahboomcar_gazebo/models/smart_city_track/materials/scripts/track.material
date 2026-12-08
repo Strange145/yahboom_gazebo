@@ -1,0 +1,15 @@
+material SmartCity/Track
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture track_tex.png
+        filtering anistropic
+        max_anisotropy 16
+      }
+    }
+  }
+}

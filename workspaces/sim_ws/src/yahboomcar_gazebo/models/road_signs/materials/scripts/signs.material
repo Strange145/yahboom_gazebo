@@ -1,0 +1,6 @@
+material RoadSign/Stop { technique { pass { texture_unit { texture sign_stop.png } } } }
+material RoadSign/Speed60 { technique { pass { texture_unit { texture sign_60.png } } } }
+material RoadSign/Speed40 { technique { pass { texture_unit { texture sign_40.png } } } }
+material RoadSign/Speed20 { technique { pass { texture_unit { texture sign_20.png } } } }
+material RoadSign/Pedestrian { technique { pass { texture_unit { texture sign_pedestrian.png } } } }
+material RoadSign/Brick { technique { pass { texture_unit { texture sign_brick.png } } } }
