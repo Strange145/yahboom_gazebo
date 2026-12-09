@@ -19,8 +19,8 @@ down:
 	docker compose --profile $(PROFILE) down
 
 # Пересборка ROS 2 рабочего пространства внутри контейнера
-build:
-	docker exec -it $(CONTAINER) bash -c "cd /ros2_ws/sim_ws && colcon build --symlink-install"
+builds:
+	docker exec -it $(CONTAINER) bash -c "mkdir -p /home/user/sim_ws/src/yahboomcar_gazebo/rviz && source /home/user/vendor_ws/install/setup.bash && cd /home/user/sim_ws && colcon build --symlink-install --packages-select yahboomcar_gazebo --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3"
 
 # Запуск симуляции с графическим окном Gazebo
 sim:
