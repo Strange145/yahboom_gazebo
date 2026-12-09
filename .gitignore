@@ -6,3 +6,6 @@ __pycache__/
 *.bag
 *.db3
 yolo_dataset/
+**/core
+*.dat
+*.DS_Store

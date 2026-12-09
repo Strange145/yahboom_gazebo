@@ -1,0 +1,286 @@
+<?xml version="1.0"?>
+
+<robot xmlns:xacro="http://ros.org" name="micro4.0">
+
+
+
+<!-- Подключаем нетронутый URDF производителя -->
+
+<xacro:include filename="$(find yahboomcar_description)/urdf/MicroROS.urdf" />
+
+
+
+<!-- Корневой плоский фрейм (требуется для API навигации и patrol.py) -->
+
+<link name="base_footprint" />
+
+<joint name="base_footprint_joint" type="fixed">
+
+<parent link="base_footprint" />
+
+<child link="base_link" />
+
+<origin xyz="0 0 0.0365" rpy="0 0 0" />
+
+</joint>
+
+
+
+<!-- Фрейм камеры на подвесе -->
+
+<link name="camera_link" />
+
+<joint name="camera_joint" type="fixed">
+
+<parent link="jq2_Link" />
+
+<child link="camera_link" />
+
+<origin xyz="0.02 0 0" rpy="0 0 0" />
+
+</joint>
+
+
+
+<!-- Настройка скольжения Mecanum-колес в Gazebo -->
+
+<gazebo reference="zq_Link"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+<gazebo reference="yq_Link"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+<gazebo reference="yh_Link"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+<gazebo reference="zh_Link"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+
+
+<!-- API движения: подписка на /cmd_vel, публикация /odom и TF (odom -> base_footprint) -->
+
+<gazebo>
+
+<plugin name="planar_move" filename="libgazebo_ros_planar_move.so">
+
+<ros>
+
+<remapping>cmd_vel:=cmd_vel</remapping>
+
+<remapping>odom:=odom_raw</remapping>
+
+</ros>
+
+<update_rate>50</update_rate>
+
+<publish_rate>50</publish_rate>
+
+<publish_odom>true</publish_odom>
+
+<publish_odom_tf>true</publish_odom_tf>
+
+<odometry_frame>odom</odometry_frame>
+
+<robot_base_frame>base_footprint</robot_base_frame>
+
+</plugin>
+
+</gazebo>
+
+
+
+<!-- API состояния джоинтов: /joint_states -->
+
+<gazebo>
+
+<plugin name="joint_state_publisher" filename="libgazebo_ros_joint_state_publisher.so">
+
+<ros>
+
+<remapping>~/out:=joint_states</remapping>
+
+</ros>
+
+<update_rate>30</update_rate>
+
+<joint_name>zq_Joint</joint_name>
+
+<joint_name>yq_Joint</joint_name>
+
+<joint_name>zh_Joint</joint_name>
+
+<joint_name>yh_Joint</joint_name>
+
+<joint_name>jq1_Joint</joint_name>
+
+<joint_name>jq2_Joint</joint_name>
+
+</plugin>
+
+</gazebo>
+
+
+
+<!-- API лидара: /scan -->
+
+<gazebo reference="radar_Link">
+
+<sensor name="lidar" type="ray">
+
+<always_on>true</always_on>
+
+<visualize>false</visualize>
+
+<update_rate>10</update_rate>
+
+<ray>
+
+<scan>
+
+<horizontal>
+
+<samples>360</samples>
+
+<resolution>1.0</resolution>
+
+<min_angle>-3.14159</min_angle>
+
+<max_angle>3.14159</max_angle>
+
+</horizontal>
+
+</scan>
+
+<range>
+
+<min>0.12</min>
+
+<max>12.0</max>
+
+<resolution>0.015</resolution>
+
+</range>
+
+</ray>
+
+<plugin name="scan" filename="libgazebo_ros_ray_sensor.so">
+
+<ros>
+
+<remapping>~/out:=scan</remapping>
+
+</ros>
+
+
+<output_type>sensor_msgs/LaserScan</output_type>
+      <frame_name>radar_Link</frame_name>
+
+</plugin>
+
+</sensor>
+
+</gazebo>
+
+
+
+<!-- API IMU: /imu/data -->
+
+<gazebo reference="imu_Link">
+
+<sensor name="imu_sensor" type="imu">
+
+<always_on>true</always_on>
+
+<update_rate>50</update_rate>
+
+<plugin name="imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+
+<ros>
+
+<remapping>~/out:=imu</remapping>
+
+</ros>
+
+<frame_name>imu_Link</frame_name>
+
+</plugin>
+
+</sensor>
+
+</gazebo>
+
+
+<!-- API RGB камеры (эмуляция usb_cam: /image_raw и /camera_info) -->
+<gazebo reference="camera_link">
+  <sensor name="usb_cam" type="camera">
+    <update_rate>30</update_rate>
+    <camera>
+      <horizontal_fov>1.047198</horizontal_fov>
+      <image>
+        <width>640</width>
+        <height>480</height>
+        <format>R8G8B8</format>
+      </image>
+      <clip>
+        <near>0.05</near>
+        <far>8.0</far>
+      </clip>
+    </camera>
+    <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+      <ros>
+        <remapping>usb_cam/image_raw:=/image_raw</remapping>
+        <remapping>usb_cam/camera_info:=/camera_info</remapping>
+      </ros>
+      <frame_name>camera_link</frame_name>
+    </plugin>
+
+  </sensor>
+</gazebo>
+
+
+
+<!-- Аппаратный интерфейс ros2_control для сервоприводов -->
+<ros2_control name="GazeboSystem" type="system">
+  <hardware>
+    <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+  </hardware>
+  <joint name="jq1_Joint">
+    <command_interface name="position">
+      <param name="min">-1.57</param>
+      <param name="max">1.57</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+  <joint name="jq2_Joint">
+    <command_interface name="position">
+      <param name="min">-1.57</param>
+      <param name="max">1.57</param>
+    </command_interface>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+</ros2_control>
+
+<gazebo>
+  <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+    <parameters>$(find yahboomcar_gazebo)/config/gimbal_controllers.yaml</parameters>
+  </plugin>
+</gazebo>
+
+
+
+
+
+
+
+
+<!-- Контрастная расцветка для яркого освещения AutoRace -->
+<gazebo reference="base_link"><material>Gazebo/Grey</material></gazebo>
+<gazebo reference="zq_Link"><material>Gazebo/FlatBlack</material></gazebo>
+<gazebo reference="yq_Link"><material>Gazebo/FlatBlack</material></gazebo>
+<gazebo reference="zh_Link"><material>Gazebo/FlatBlack</material></gazebo>
+<gazebo reference="yh_Link"><material>Gazebo/FlatBlack</material></gazebo>
+<gazebo reference="radar_Link"><material>Gazebo/FlatBlack</material></gazebo>
+<gazebo reference="jq1_Link"><material>Gazebo/DarkGrey</material></gazebo>
+<gazebo reference="jq2_Link"><material>Gazebo/FlatBlack</material></gazebo>
+
+</robot>
+
