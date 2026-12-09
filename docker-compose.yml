@@ -15,12 +15,14 @@ services:
   # MacBook M
   yahboom_mac:
     <<: *common-config
+    platform: linux/amd64
     profiles: ["mac"]
     container_name: yahboom_humble_mac
     environment:
       - DISPLAY=:1
       - QT_X11_NO_MITSHM=1
       - LIBGL_ALWAYS_SOFTWARE=1
+      - GALLIUM_DRIVER=llvmpipe
       - MESA_GL_VERSION_OVERRIDE=3.3
       - SDL_AUDIODRIVER=dummy
       - GAZEBO_MODEL_DATABASE_URI=

@@ -1,0 +1,3571 @@
+<sdf version='1.7'>
+  <world name='smart_city'>
+    <plugin name='gazebo_ros_state' filename='libgazebo_ros_state.so'/>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.7 0.8 0.9 1</background>
+      <shadows>false</shadows>
+      <grid>false</grid>
+    </scene>
+    <light name='sun' type='directional'>
+      <cast_shadows>0</cast_shadows>
+      <pose>0 0 10 0 -0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+      <attenuation>
+        <range>10</range>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <model name='ground_plane'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='c'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>20 20</size>
+            </plane>
+          </geometry>
+          <material>
+            <script>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+              <name>Gazebo/Grey</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='smart_city_track'>
+      <static>1</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <box>
+              <size>4.2 3.2 0.005</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <box>
+              <size>4.2 3.2 0.005</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://smart_city_track/materials/scripts</uri>
+              <uri>model://smart_city_track/materials/textures</uri>
+              <name>SmartCity/Track</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <pose>0 0 0.0025 0 -0 0</pose>
+    </model>
+    <model name='perimeter_walls'>
+      <static>1</static>
+      <link name='n'>
+        <pose>0 1.65 0.2 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>4.4 0.1 0.4</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>4.4 0.1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='s'>
+        <pose>0 -1.65 0.2 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>4.4 0.1 0.4</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>4.4 0.1 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='e'>
+        <pose>2.15 0 0.2 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.1 3.3 0.4</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.1 3.3 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='w'>
+        <pose>-2.15 0 0.2 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.1 3.3 0.4</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.1 3.3 0.4</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='b_top'>
+      <static>1</static>
+      <pose>0.95 0.55 0.15 0 -0 0</pose>
+      <link name='l'>
+        <pose>0 0 0 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.36 0.26 0.3</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.36 0.26 0.3</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.35 0.28 0.28 1</ambient>
+            <diffuse>0.45 0.35 0.35 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='b_bot'>
+      <static>1</static>
+      <pose>0.95 -0.55 0.12 0 -0 0</pose>
+      <link name='l'>
+        <pose>0 0 0 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.36 0.2 0.24</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.36 0.2 0.24</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.32 0.4 1</ambient>
+            <diffuse>0.3 0.38 0.48 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='bus_stop'>
+      <static>1</static>
+      <pose>-1.45 0.65 0.14 0 -0 0</pose>
+      <link name='b'>
+        <pose>0 0 0 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.35 0.02 0.28</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.35 0.02 0.28</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.45 0.55 1</ambient>
+            <diffuse>0.05 0.55 0.65 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='r'>
+        <pose>0 -0.08 0.14 0.15 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.37 0.22 0.02</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.05 0.45 0.55 1</ambient>
+            <diffuse>0.05 0.55 0.65 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='ped_1'>
+      <static>1</static>
+      <pose>0.95 -0.26 0 0 -0 0</pose>
+      <link name='b'>
+        <pose>0 0 0.065 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.022</radius>
+              <length>0.09</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.022</radius>
+              <length>0.09</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.95 0.95 0.95 1</ambient>
+            <diffuse>0.95 0.95 0.95 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='h'>
+        <pose>0 0 0.125 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <sphere>
+              <radius>0.018</radius>
+            </sphere>
+          </geometry>
+          <material>
+            <ambient>0.95 0.85 0.75 1</ambient>
+            <diffuse>0.95 0.85 0.75 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_stop_1'>
+      <static>1</static>
+      <pose>-0.25 -1.44 0 0 -0 3.14159</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Stop</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_speed_60'>
+      <static>1</static>
+      <pose>1.94 -0.85 0 0 0 -1.5708</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Speed60</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_speed_40'>
+      <static>1</static>
+      <pose>1.94 -0.05 0 0 0 -1.5708</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Speed40</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_speed_20'>
+      <static>1</static>
+      <pose>1.94 0.75 0 0 0 -1.5708</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Speed20</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_pedestrian_1'>
+      <static>1</static>
+      <pose>-0.32 -0.68 0 0 -0 3.14159</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Pedestrian</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_pedestrian_2'>
+      <static>1</static>
+      <pose>0.68 -0.33 0 0 -0 1.5708</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Pedestrian</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='sign_brick_1'>
+      <static>1</static>
+      <pose>0.68 0.35 0 0 0 -1.5708</pose>
+      <link name='base'>
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='pole'>
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='board'>
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Brick</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='lamp_1'>
+      <static>1</static>
+      <pose>-1.3 -1.44 0 0 -0 1.5708</pose>
+      <link name='p'>
+        <pose>0 0 0.16 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='a'>
+        <pose>0.03 0 0.32 3.14159 1.57079 3.14159</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='b'>
+        <pose>0.055 0 0.315 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.03 0.018 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.9 1</ambient>
+            <diffuse>1 1 0.9 1</diffuse>
+            <emissive>0.9 0.9 0.8 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='lamp_2'>
+      <static>1</static>
+      <pose>-1.94 -0.45 0 0 -0 0</pose>
+      <link name='p'>
+        <pose>0 0 0.16 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='a'>
+        <pose>0.03 0 0.32 3.14159 1.57079 3.14159</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='b'>
+        <pose>0.055 0 0.315 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.03 0.018 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.9 1</ambient>
+            <diffuse>1 1 0.9 1</diffuse>
+            <emissive>0.9 0.9 0.8 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='lamp_3'>
+      <static>1</static>
+      <pose>-0.8 0.54 0 0 0 -1.5708</pose>
+      <link name='p'>
+        <pose>0 0 0.16 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='a'>
+        <pose>0.03 0 0.32 3.14159 1.57079 3.14159</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='b'>
+        <pose>0.055 0 0.315 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.03 0.018 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.9 1</ambient>
+            <diffuse>1 1 0.9 1</diffuse>
+            <emissive>0.9 0.9 0.8 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='lamp_4'>
+      <static>1</static>
+      <pose>1.94 -1.3 0 0 -0 3.14159</pose>
+      <link name='p'>
+        <pose>0 0 0.16 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='a'>
+        <pose>0.03 0 0.32 3.14159 1.57079 3.14159</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='b'>
+        <pose>0.055 0 0.315 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.03 0.018 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.9 1</ambient>
+            <diffuse>1 1 0.9 1</diffuse>
+            <emissive>0.9 0.9 0.8 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='lamp_5'>
+      <static>1</static>
+      <pose>1.94 0.4 0 0 -0 3.14159</pose>
+      <link name='p'>
+        <pose>0 0 0.16 0 -0 0</pose>
+        <collision name='c'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.32</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='a'>
+        <pose>0.03 0 0.32 3.14159 1.57079 3.14159</pose>
+        <visual name='v'>
+          <geometry>
+            <cylinder>
+              <radius>0.006</radius>
+              <length>0.06</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.2 0.2 0.2 1</ambient>
+            <diffuse>0.25 0.25 0.25 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='b'>
+        <pose>0.055 0 0.315 0 -0 0</pose>
+        <visual name='v'>
+          <geometry>
+            <box>
+              <size>0.03 0.018 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 1 0.9 1</ambient>
+            <diffuse>1 1 0.9 1</diffuse>
+            <emissive>0.9 0.9 0.8 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name='traffic_light_1'>
+      <static>0</static>
+      <pose>-0.18 -0.68 0 0 -0 1.5708</pose>
+      <link name='housing'>
+        <pose>0 0 0.21 0 -0 0</pose>
+        <inertial>
+          <mass>50</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='box_v'>
+          <geometry>
+            <box>
+              <size>0.06 0.03 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.2 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name='box_c'>
+          <geometry>
+            <box>
+              <size>0.06 0.03 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='pole_v'>
+          <pose>0 0 -0.13 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.14</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <visual name='base_v'>
+          <pose>0 0 -0.2 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <collision name='base_c'>
+          <pose>0 0 -0.2 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='red_link'>
+        <pose>0 -0.005 0.25 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>1 0 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='red_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>red_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <link name='yellow_link'>
+        <pose>0 -0.005 0.21 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0.85 0 1</ambient>
+            <diffuse>1 0.85 0 1</diffuse>
+            <emissive>1 0.85 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='yellow_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>yellow_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <link name='green_link'>
+        <pose>0 -0.005 0.17 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 1 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='green_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>green_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <plugin name='traffic_light_1_ctrl' filename='libgazebo_ros_joint_pose_trajectory.so'>
+        <ros>
+          <namespace>traffic_light_1</namespace>
+        </ros>
+        <update_rate>20</update_rate>
+      </plugin>
+    </model>
+    <model name='traffic_light_2'>
+      <static>0</static>
+      <pose>-0.18 0.54 0 0 -0 1.5708</pose>
+      <link name='housing'>
+        <pose>0 0 0.21 0 -0 0</pose>
+        <inertial>
+          <mass>50</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='box_v'>
+          <geometry>
+            <box>
+              <size>0.06 0.03 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.2 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name='box_c'>
+          <geometry>
+            <box>
+              <size>0.06 0.03 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='pole_v'>
+          <pose>0 0 -0.13 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.14</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <visual name='base_v'>
+          <pose>0 0 -0.2 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <collision name='base_c'>
+          <pose>0 0 -0.2 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='red_link'>
+        <pose>0 -0.005 0.25 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>1 0 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='red_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>red_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <link name='yellow_link'>
+        <pose>0 -0.005 0.21 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0.85 0 1</ambient>
+            <diffuse>1 0.85 0 1</diffuse>
+            <emissive>1 0.85 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='yellow_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>yellow_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <link name='green_link'>
+        <pose>0 -0.005 0.17 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 1 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='green_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>green_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <plugin name='traffic_light_2_ctrl' filename='libgazebo_ros_joint_pose_trajectory.so'>
+        <ros>
+          <namespace>traffic_light_2</namespace>
+        </ros>
+        <update_rate>20</update_rate>
+      </plugin>
+    </model>
+    <model name='traffic_light_3'>
+      <static>0</static>
+      <pose>1.22 -0.34 0 0 -0 0</pose>
+      <link name='housing'>
+        <pose>0 0 0.21 0 -0 0</pose>
+        <inertial>
+          <mass>50</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='box_v'>
+          <geometry>
+            <box>
+              <size>0.06 0.03 0.14</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.15 0.15 0.15 1</ambient>
+            <diffuse>0.2 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+        <collision name='box_c'>
+          <geometry>
+            <box>
+              <size>0.06 0.03 0.14</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <visual name='pole_v'>
+          <pose>0 0 -0.13 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.008</radius>
+              <length>0.14</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <visual name='base_v'>
+          <pose>0 0 -0.2 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <collision name='base_c'>
+          <pose>0 0 -0.2 0 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.045</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <bounce/>
+            <friction>
+              <torsional>
+                <ode/>
+              </torsional>
+              <ode/>
+            </friction>
+          </surface>
+        </collision>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name='red_link'>
+        <pose>0 -0.005 0.25 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0 0 1</ambient>
+            <diffuse>1 0 0 1</diffuse>
+            <emissive>1 0 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='red_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>red_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <link name='yellow_link'>
+        <pose>0 -0.005 0.21 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>1 0.85 0 1</ambient>
+            <diffuse>1 0.85 0 1</diffuse>
+            <emissive>1 0.85 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='yellow_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>yellow_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <link name='green_link'>
+        <pose>0 -0.005 0.17 0 -0 0</pose>
+        <gravity>0</gravity>
+        <inertial>
+          <mass>0.05</mass>
+          <inertia>
+            <ixx>0.0001</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>0.0001</iyy>
+            <iyz>0</iyz>
+            <izz>0.0001</izz>
+          </inertia>
+          <pose>0 0 0 0 -0 0</pose>
+        </inertial>
+        <visual name='v'>
+          <pose>0 -0.012 0 1.5708 -0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.006</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0 1 0 1</ambient>
+            <diffuse>0 1 0 1</diffuse>
+            <emissive>0 1 0 1</emissive>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='green_joint' type='revolute'>
+        <parent>housing</parent>
+        <child>green_link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+        <limit>
+          <lower>-3.15</lower>
+          <upper>3.15</upper>
+          <effort>50</effort>
+          <velocity>20</velocity>
+        </limit>
+      </joint>
+      <plugin name='traffic_light_3_ctrl' filename='libgazebo_ros_joint_pose_trajectory.so'>
+        <ros>
+          <namespace>traffic_light_3</namespace>
+        </ros>
+        <update_rate>20</update_rate>
+      </plugin>
+    </model>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>20</iters>
+          <sor>1.3</sor>
+        </solver>
+      </ode>
+    </physics>
+    <audio>
+      <device>default</device>
+    </audio>
+    <wind/>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <latitude_deg>0</latitude_deg>
+      <longitude_deg>0</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+    <model name='yahboomcar'>
+      <link name='base_footprint'>
+        <inertial>
+          <pose>-0.004766 -0.000499 0.041195 0 -0 0</pose>
+          <mass>0.274235</mass>
+          <inertia>
+            <ixx>0.000333363</ixx>
+            <ixy>-1.56975e-06</ixy>
+            <ixz>-4.30487e-07</ixz>
+            <iyy>0.000370189</iyy>
+            <iyz>-8.50155e-07</iyz>
+            <izz>0.000344602</izz>
+          </inertia>
+        </inertial>
+        <collision name='base_footprint_fixed_joint_lump__base_link_collision'>
+          <pose>0 0 0.0365 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/base_link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <collision name='base_footprint_fixed_joint_lump__imu_Link_collision_1'>
+          <pose>-0.002999 -0.003 0.068201 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/imu_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <collision name='base_footprint_fixed_joint_lump__radar_Link_collision_2'>
+          <pose>0 0 0.115434 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/radar_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='base_footprint_fixed_joint_lump__base_link_visual'>
+          <pose>0 0 0.0365 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/base_link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/Grey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__imu_Link_visual_1'>
+          <pose>-0.002999 -0.003 0.068201 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/imu_Link.STL</uri>
+            </mesh>
+          </geometry>
+        </visual>
+        <visual name='base_footprint_fixed_joint_lump__radar_Link_visual_2'>
+          <pose>0 0 0.115434 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/radar_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/FlatBlack</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <sensor name='imu_sensor' type='imu'>
+          <always_on>1</always_on>
+          <update_rate>50</update_rate>
+          <plugin name='imu_plugin' filename='libgazebo_ros_imu_sensor.so'>
+            <ros>
+              <remapping>~/out:=imu</remapping>
+            </ros>
+            <frame_name>imu_Link</frame_name>
+          </plugin>
+          <pose>-0.002999 -0.003 0.068201 0 -0 0</pose>
+          <imu/>
+        </sensor>
+        <sensor name='lidar' type='ray'>
+          <always_on>1</always_on>
+          <visualize>0</visualize>
+          <update_rate>10</update_rate>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>360</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>1</samples>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>0.12</min>
+              <max>12</max>
+              <resolution>0.015</resolution>
+            </range>
+          </ray>
+          <plugin name='scan' filename='libgazebo_ros_ray_sensor.so'>
+            <ros>
+              <remapping>~/out:=scan</remapping>
+            </ros>
+            <output_type>sensor_msgs/LaserScan</output_type>
+            <frame_name>radar_Link</frame_name>
+          </plugin>
+          <pose>0 0 0.115434 0 -0 0</pose>
+        </sensor>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='jq1_Joint' type='revolute'>
+        <pose relative_to='base_footprint'>0.064 0 0.0505 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>jq1_Link</child>
+        <axis>
+          <xyz>0 0 1</xyz>
+          <limit>
+            <lower>-1.57</lower>
+            <upper>1.57</upper>
+            <effort>10</effort>
+            <velocity>5</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='jq1_Link'>
+        <pose relative_to='jq1_Joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0.011059 -0.006052 0.015782 0 -0 0</pose>
+          <mass>0.0115074</mass>
+          <inertia>
+            <ixx>1.61582e-06</ixx>
+            <ixy>1.00926e-09</ixy>
+            <ixz>-2.69051e-07</ixz>
+            <iyy>9.62369e-07</iyy>
+            <iyz>7.3635e-09</iyz>
+            <izz>1.35577e-06</izz>
+          </inertia>
+        </inertial>
+        <collision name='jq1_Link_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/jq1_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='jq1_Link_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/jq1_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/DarkGrey</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='jq2_Joint' type='revolute'>
+        <pose relative_to='jq1_Link'>0.016864 8.5e-05 0.023959 0 -0 0</pose>
+        <parent>jq1_Link</parent>
+        <child>jq2_Link</child>
+        <axis>
+          <xyz>0.003785 -0.99999 0</xyz>
+          <limit>
+            <lower>-1.57</lower>
+            <upper>1.57</upper>
+            <effort>10</effort>
+            <velocity>5</velocity>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='jq2_Link'>
+        <pose relative_to='jq2_Joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>0.013506 0.000858 0.002882 0 -0 0</pose>
+          <mass>0.0133313</mass>
+          <inertia>
+            <ixx>1.96304e-06</ixx>
+            <ixy>3.68224e-09</ixy>
+            <ixz>2.60822e-07</ixz>
+            <iyy>1.52503e-06</iyy>
+            <iyz>5.42188e-09</iyz>
+            <izz>1.99266e-06</izz>
+          </inertia>
+        </inertial>
+        <collision name='jq2_Link_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/jq2_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode/>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='jq2_Link_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/jq2_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/FlatBlack</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <sensor name='usb_cam' type='camera'>
+          <update_rate>30</update_rate>
+          <camera>
+            <horizontal_fov>1.0472</horizontal_fov>
+            <image>
+              <width>640</width>
+              <height>480</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.05</near>
+              <far>8</far>
+            </clip>
+          </camera>
+          <plugin name='camera_controller' filename='libgazebo_ros_camera.so'>
+            <ros>
+              <remapping>usb_cam/image_raw:=/image_raw</remapping>
+              <remapping>usb_cam/camera_info:=/camera_info</remapping>
+            </ros>
+            <frame_name>camera_link</frame_name>
+          </plugin>
+          <pose>0.02 0 0 0 -0 0</pose>
+        </sensor>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='yh_Joint' type='revolute'>
+        <pose relative_to='base_footprint'>-0.0495 -0.0675 0.01525 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>yh_Link</child>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='yh_Link'>
+        <pose relative_to='yh_Joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>-4e-06 -0.001509 -2.9e-05 0 -0 0</pose>
+          <mass>0.014102</mass>
+          <inertia>
+            <ixx>2.66453e-06</ixx>
+            <ixy>5.38819e-11</ixy>
+            <ixz>-2.05113e-10</ixz>
+            <iyy>4.68481e-06</iyy>
+            <iyz>1.14855e-10</iyz>
+            <izz>2.66296e-06</izz>
+          </inertia>
+        </inertial>
+        <collision name='yh_Link_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/yh_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='yh_Link_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/yh_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/FlatBlack</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='yq_Joint' type='revolute'>
+        <pose relative_to='base_footprint'>0.0455 -0.0675 0.01525 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>yq_Link</child>
+        <axis>
+          <xyz>0 -1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='yq_Link'>
+        <pose relative_to='yq_Joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>2.5e-05 -0.001509 1.6e-05 0 -0 0</pose>
+          <mass>0.014102</mass>
+          <inertia>
+            <ixx>2.6634e-06</ixx>
+            <ixy>-1.22793e-10</ixy>
+            <ixz>-7.348e-10</ixz>
+            <iyy>4.68481e-06</iyy>
+            <iyz>-3.1889e-11</iyz>
+            <izz>2.66409e-06</izz>
+          </inertia>
+        </inertial>
+        <collision name='yq_Link_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/yq_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='yq_Link_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/yq_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/FlatBlack</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='zh_Joint' type='revolute'>
+        <pose relative_to='base_footprint'>-0.0495 0.0675 0.01525 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>zh_Link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='zh_Link'>
+        <pose relative_to='zh_Joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>2.7e-05 0.001509 -1.1e-05 0 -0 0</pose>
+          <mass>0.014102</mass>
+          <inertia>
+            <ixx>2.66316e-06</ixx>
+            <ixy>1.26558e-10</ixy>
+            <ixz>5.6045e-10</ixz>
+            <iyy>4.68481e-06</iyy>
+            <iyz>-8.82832e-12</iyz>
+            <izz>2.66433e-06</izz>
+          </inertia>
+        </inertial>
+        <collision name='zh_Link_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/zh_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='zh_Link_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/zh_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/FlatBlack</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <joint name='zq_Joint' type='revolute'>
+        <pose relative_to='base_footprint'>0.0455 0.0675 0.01525 0 -0 0</pose>
+        <parent>base_footprint</parent>
+        <child>zq_Link</child>
+        <axis>
+          <xyz>0 1 0</xyz>
+          <limit>
+            <lower>-1e+16</lower>
+            <upper>1e+16</upper>
+          </limit>
+          <dynamics>
+            <spring_reference>0</spring_reference>
+            <spring_stiffness>0</spring_stiffness>
+          </dynamics>
+        </axis>
+      </joint>
+      <link name='zq_Link'>
+        <pose relative_to='zq_Joint'>0 0 0 0 -0 0</pose>
+        <inertial>
+          <pose>2.8e-05 0.001509 -6e-06 0 -0 0</pose>
+          <mass>0.014102</mass>
+          <inertia>
+            <ixx>2.66301e-06</ixx>
+            <ixy>1.26357e-10</ixy>
+            <ixz>3.48142e-10</ixz>
+            <iyy>4.68481e-06</iyy>
+            <iyz>1.13495e-11</iyz>
+            <izz>2.66448e-06</izz>
+          </inertia>
+        </inertial>
+        <collision name='zq_Link_collision'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/zq_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <surface>
+            <contact>
+              <ode/>
+            </contact>
+            <friction>
+              <ode>
+                <mu>0</mu>
+                <mu2>0</mu2>
+              </ode>
+              <torsional>
+                <ode/>
+              </torsional>
+            </friction>
+            <bounce/>
+          </surface>
+          <max_contacts>10</max_contacts>
+        </collision>
+        <visual name='zq_Link_visual'>
+          <pose>0 0 0 0 -0 0</pose>
+          <geometry>
+            <mesh>
+              <scale>1 1 1</scale>
+              <uri>model://yahboomcar_description/meshes/zq_Link.STL</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <script>
+              <name>Gazebo/FlatBlack</name>
+              <uri>file://media/materials/scripts/gazebo.material</uri>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <plugin name='planar_move' filename='libgazebo_ros_planar_move.so'>
+        <ros>
+          <remapping>cmd_vel:=cmd_vel</remapping>
+          <remapping>odom:=odom_raw</remapping>
+        </ros>
+        <update_rate>50</update_rate>
+        <publish_rate>50</publish_rate>
+        <publish_odom>1</publish_odom>
+        <publish_odom_tf>1</publish_odom_tf>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>base_footprint</robot_base_frame>
+      </plugin>
+      <plugin name='joint_state_publisher' filename='libgazebo_ros_joint_state_publisher.so'>
+        <ros>
+          <remapping>~/out:=joint_states</remapping>
+        </ros>
+        <update_rate>30</update_rate>
+        <joint_name>zq_Joint</joint_name>
+        <joint_name>yq_Joint</joint_name>
+        <joint_name>zh_Joint</joint_name>
+        <joint_name>yh_Joint</joint_name>
+        <joint_name>jq1_Joint</joint_name>
+        <joint_name>jq2_Joint</joint_name>
+      </plugin>
+      <static>0</static>
+      <plugin name='gazebo_ros2_control' filename='libgazebo_ros2_control.so'>
+        <parameters>/ros2_ws/sim_ws/install/yahboomcar_gazebo/share/yahboomcar_gazebo/config/gimbal_controllers.yaml</parameters>
+      </plugin>
+      <pose>-0.8 -1.05 0.05 0 -0 0</pose>
+    </model>
+    <state world_name='smart_city'>
+      <sim_time>54 165000000</sim_time>
+      <real_time>52 748176954</real_time>
+      <wall_time>1796756221 140739920</wall_time>
+      <iterations>23954</iterations>
+      <model name='b_bot'>
+        <pose>0.688953 -0.779182 0.12 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='l'>
+          <pose>0.688953 -0.779182 0.12 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='b_top'>
+        <pose>0.95 0.55 0.15 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='l'>
+          <pose>0.95 0.55 0.15 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='bus_stop'>
+        <pose>-0.698193 0.643905 0.14 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='b'>
+          <pose>-0.698193 0.643905 0.14 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='r'>
+          <pose>-0.698193 0.563905 0.28 0.15 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='ground_plane'>
+        <pose>0 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='lamp_1'>
+        <pose>-1.3 -1.44 -0 0 -0 1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='a'>
+          <pose>-1.3 -1.41 0.32 -3.14159 1.57079 -1.57079</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='b'>
+          <pose>-1.3 -1.385 0.315 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='p'>
+          <pose>-1.3 -1.44 0.16 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='lamp_2'>
+        <pose>-1.94 -0.45 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='a'>
+          <pose>-1.91 -0.45 0.32 3.14159 1.57079 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='b'>
+          <pose>-1.885 -0.45 0.315 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='p'>
+          <pose>-1.94 -0.45 0.16 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='lamp_3'>
+        <pose>-0.8 0.54 -0 0 0 -1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='a'>
+          <pose>-0.8 0.51 0.32 3.14159 1.57079 1.57079</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='b'>
+          <pose>-0.8 0.485 0.315 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='p'>
+          <pose>-0.8 0.54 0.16 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='lamp_4'>
+        <pose>1.94 -1.3 0 0 -0 3.14159</pose>
+        <scale>1 1 1</scale>
+        <link name='a'>
+          <pose>1.91 -1.3 0.32 3.14159 1.57079 -3e-06</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='b'>
+          <pose>1.885 -1.3 0.315 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='p'>
+          <pose>1.94 -1.3 0.16 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='lamp_5'>
+        <pose>1.94 0.4 0 0 -0 3.14159</pose>
+        <scale>1 1 1</scale>
+        <link name='a'>
+          <pose>1.91 0.4 0.32 3.14159 1.57079 -3e-06</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='b'>
+          <pose>1.885 0.4 0.315 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='p'>
+          <pose>1.94 0.4 0.16 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='ped_1'>
+        <pose>0.95 0.092073 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='b'>
+          <pose>0.95 0.092073 0.065 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='h'>
+          <pose>0.95 0.092073 0.125 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='perimeter_walls'>
+        <pose>0 0 0 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='e'>
+          <pose>2.15 0 0.2 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='n'>
+          <pose>0 1.65 0.2 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='s'>
+          <pose>0 -1.65 0.2 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='w'>
+          <pose>-2.15 0 0.2 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_brick_1'>
+        <pose>0.68 0.35 0 0 0 -1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>0.68 0.35 0.008 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>0.68 0.35 0.11 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>0.68 0.35 0.05 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_pedestrian_1'>
+        <pose>-0.32 -0.68 0 0 -0 3.14159</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>-0.32 -0.68 0.008 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>-0.32 -0.68 0.11 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>-0.32 -0.68 0.05 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_pedestrian_2'>
+        <pose>0.68 -0.33 0 0 -0 1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>0.68 -0.33 0.008 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>0.68 -0.33 0.11 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>0.68 -0.33 0.05 0 -0 1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_speed_20'>
+        <pose>1.94 0.75 0 0 0 -1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>1.94 0.75 0.008 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>1.94 0.75 0.11 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>1.94 0.75 0.05 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_speed_40'>
+        <pose>1.94 -0.05 0 0 0 -1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>1.94 -0.05 0.008 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>1.94 -0.05 0.11 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>1.94 -0.05 0.05 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_speed_60'>
+        <pose>1.94 -0.85 0 0 0 -1.5708</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>1.94 -0.85 0.008 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>1.94 -0.85 0.11 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>1.94 -0.85 0.05 0 0 -1.5708</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='sign_stop_1'>
+        <pose>-0.25 -1.44 0 0 -0 3.14159</pose>
+        <scale>1 1 1</scale>
+        <link name='base'>
+          <pose>-0.25 -1.44 0.008 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='board'>
+          <pose>-0.25 -1.44 0.11 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+        <link name='pole'>
+          <pose>-0.25 -1.44 0.05 0 -0 3.14159</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='smart_city_track'>
+        <pose>0 0 0.0025 0 -0 0</pose>
+        <scale>1 1 1</scale>
+        <link name='link'>
+          <pose>0 0 0.0025 0 -0 0</pose>
+          <velocity>0 0 0 0 -0 0</velocity>
+          <acceleration>0 0 0 0 -0 0</acceleration>
+          <wrench>0 0 0 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='traffic_light_1'>
+        <pose>-0.53854 -0.678475 0.005007 0.000141 5.3e-05 1.56308</pose>
+        <scale>1 1 1</scale>
+        <link name='green_link'>
+          <pose>-0.533516 -0.678505 0.175006 -0.000141 -5.4e-05 -1.58004</pose>
+          <velocity>-1.2e-05 -0.000148 -1.2e-05 0.00087 -7.7e-05 0</velocity>
+          <acceleration>-0.014802 0.011718 -9.77424 -0.046872 -0.060174 1e-05</acceleration>
+          <wrench>-0.00074 0.000586 -0.488712 0 -0 0</wrench>
+        </link>
+        <link name='housing'>
+          <pose>-0.53851 -0.678465 0.215007 0.000141 5.3e-05 1.56308</pose>
+          <velocity>-1.2e-05 -0.000183 -1.1e-05 0.00087 -6.6e-05 -2.6e-05</velocity>
+          <acceleration>5.2e-05 -4.1e-05 -9.77068 -3.5e-05 -0.007303 -1e-05</acceleration>
+          <wrench>0.002585 -0.002042 -488.534 0 -0 0</wrench>
+        </link>
+        <link name='red_link'>
+          <pose>-0.533505 -0.678501 0.255006 0.000141 5.3e-05 1.56314</pose>
+          <velocity>-1.8e-05 -0.000218 -1.2e-05 0.00087 -7.7e-05 0</velocity>
+          <acceleration>-0.019664 0.015503 -9.77424 -0.046925 -0.060243 1e-05</acceleration>
+          <wrench>-0.000983 0.000775 -0.488712 0 -0 0</wrench>
+        </link>
+        <link name='yellow_link'>
+          <pose>-0.533511 -0.678503 0.215006 -0.000141 -5.4e-05 -1.58004</pose>
+          <velocity>-1.5e-05 -0.000183 -1.2e-05 0.00087 -7.7e-05 0</velocity>
+          <acceleration>-0.01723 0.013609 -9.77424 -0.046879 -0.060183 1e-05</acceleration>
+          <wrench>-0.000861 0.00068 -0.488712 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='traffic_light_2'>
+        <pose>-0.178734 0.539882 0.005005 3.4e-05 -9.4e-05 1.56067</pose>
+        <scale>1 1 1</scale>
+        <link name='green_link'>
+          <pose>-0.173728 0.539815 0.175004 3.4e-05 -9.4e-05 1.56072</pose>
+          <velocity>9.8e-05 -0.000201 0.000202 0.001167 0.000608 0</velocity>
+          <acceleration>-0.070728 0.032146 -9.34386 -0.193772 -0.356869 -2.7e-05</acceleration>
+          <wrench>-0.003536 0.001607 -0.467193 0 -0 0</wrench>
+        </link>
+        <link name='housing'>
+          <pose>-0.178727 0.539862 0.215004 3.4e-05 -9.4e-05 1.56067</pose>
+          <velocity>0.000135 -0.000245 0.000205 0.001153 0.000657 9.4e-05</velocity>
+          <acceleration>-0.049332 0.047513 -9.3446 -0.231373 -0.219358 -0.003278</acceleration>
+          <wrench>-2.4666 2.37567 -467.23 0 -0 0</wrench>
+        </link>
+        <link name='red_link'>
+          <pose>-0.173726 0.539807 0.255004 -3.4e-05 9.4e-05 -1.58247</pose>
+          <velocity>0.000146 -0.000294 0.000202 0.001167 0.000608 0</velocity>
+          <acceleration>-0.099374 0.047619 -9.34386 -0.193728 -0.357016 -2.7e-05</acceleration>
+          <wrench>-0.004969 0.002381 -0.467193 0 -0 0</wrench>
+        </link>
+        <link name='yellow_link'>
+          <pose>-0.173727 0.539811 0.215004 -3.4e-05 9.4e-05 -1.58247</pose>
+          <velocity>0.000122 -0.000248 0.000202 0.001167 0.000608 0</velocity>
+          <acceleration>-0.085045 0.039884 -9.34386 -0.193766 -0.35689 -2.7e-05</acceleration>
+          <wrench>-0.004252 0.001994 -0.467193 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='traffic_light_3'>
+        <pose>1.21921 -0.341461 0.005007 0.000136 -6.5e-05 -0.000289</pose>
+        <scale>1 1 1</scale>
+        <link name='green_link'>
+          <pose>1.21919 -0.346484 0.175006 0.000136 -6.5e-05 -0.000302</pose>
+          <velocity>-4e-05 -4.9e-05 1.9e-05 0.000298 -0.000228 0</velocity>
+          <acceleration>-0.002147 0.005432 -9.75844 -0.032894 2e-05 -2e-06</acceleration>
+          <wrench>-0.000107 0.000272 -0.487922 0 -0 0</wrench>
+        </link>
+        <link name='housing'>
+          <pose>1.21919 -0.34149 0.215007 0.000136 -6.5e-05 -0.000289</pose>
+          <velocity>-4.9e-05 -6.3e-05 2.1e-05 0.000306 -0.000225 4.2e-05</velocity>
+          <acceleration>0.00114 0.00205 -9.7574 -0.008487 0.011042 -0.001613</acceleration>
+          <wrench>0.057021 0.10251 -487.87 0 -0 0</wrench>
+        </link>
+        <link name='red_link'>
+          <pose>1.21919 -0.346495 0.255006 -0.000136 6.5e-05 3.1397</pose>
+          <velocity>-5.9e-05 -7.3e-05 1.9e-05 0.000298 -0.000228 0</velocity>
+          <acceleration>-0.002154 0.008077 -9.75844 -0.032914 6e-06 -2e-06</acceleration>
+          <wrench>-0.000108 0.000404 -0.487922 0 -0 0</wrench>
+        </link>
+        <link name='yellow_link'>
+          <pose>1.21919 -0.34649 0.215006 -0.000136 6.5e-05 3.1397</pose>
+          <velocity>-5e-05 -6.1e-05 1.9e-05 0.000298 -0.000228 0</velocity>
+          <acceleration>-0.00215 0.006754 -9.75844 -0.032897 1.8e-05 -2e-06</acceleration>
+          <wrench>-0.000107 0.000338 -0.487922 0 -0 0</wrench>
+        </link>
+      </model>
+      <model name='yahboomcar'>
+        <pose>-0.826392 -1.05065 0.013723 -0.000113 1.7e-05 -0.019701</pose>
+        <scale>1 1 1</scale>
+        <link name='base_footprint'>
+          <pose>-0.826392 -1.05065 0.013723 -0.000113 1.7e-05 -0.019701</pose>
+          <velocity>-0.004137 -0.006492 -0.007687 -0.172906 0.090364 -0.00325</velocity>
+          <acceleration>0.25109 0.915097 -3.09754 -0.107328 -0.779244 2.07814</acceleration>
+          <wrench>0.068858 0.250952 -0.849454 0 -0 0</wrench>
+        </link>
+        <link name='jq1_Link'>
+          <pose>-0.762404 -1.0519 0.064221 -0.000115 1.5e-05 -0.019975</pose>
+          <velocity>0.000421 0.002023 -0.013197 -0.171752 0.091067 -0.27665</velocity>
+          <acceleration>0.850303 3.70859 -8.7241 -1.14042 -0.836467 1.82515</acceleration>
+          <wrench>0.009785 0.042676 -0.100392 0 -0 0</wrench>
+        </link>
+        <link name='jq2_Link'>
+          <pose>-0.745541 -1.05215 0.08818 -0.000114 -0.000158 -0.019975</pose>
+          <velocity>0.002544 0.001482 -0.014706 -0.174806 -0.082284 -0.276772</velocity>
+          <acceleration>3.23168 1.02236 -9.83118 -2.12687 -0.322559 -1.39217</acceleration>
+          <wrench>0.043083 0.013629 -0.131062 0 -0 0</wrench>
+        </link>
+        <link name='yh_Link'>
+          <pose>-0.877212 -1.11716 0.028981 -0.000267 0.007042 -0.019703</pose>
+          <velocity>-0.002984 -0.003689 0.008274 -0.219283 0.131093 -0.003249</velocity>
+          <acceleration>-2.44351 -5.24254 17.751 1.91139 -0.81022 -1.02938</acceleration>
+          <wrench>-0.034458 -0.07393 0.250324 0 -0 0</wrench>
+        </link>
+        <link name='yq_Link'>
+          <pose>-0.782231 -1.11903 0.028979 -0.000107 0.034054 -0.019704</pose>
+          <velocity>-0.002987 -0.004003 6.2e-05 -0.163921 0.427897 -0.003222</velocity>
+          <acceleration>-2.4494 -5.63535 9.24897 2.06717 0.823861 2.18836</acceleration>
+          <wrench>-0.034541 -0.07947 0.130429 0 -0 0</wrench>
+        </link>
+        <link name='zh_Link'>
+          <pose>-0.874553 -0.982183 0.028966 -9.4e-05 -0.016816 -0.019699</pose>
+          <velocity>-0.002542 -0.003705 -0.015164 -0.17972 -0.023279 -0.003261</velocity>
+          <acceleration>-1.86464 -5.25591 -16.2848 -0.376092 0.058362 2.07692</acceleration>
+          <wrench>-0.026295 -0.074119 -0.229648 0 -0 0</wrench>
+        </link>
+        <link name='zq_Link'>
+          <pose>-0.779571 -0.984055 0.028965 -0.00013 -0.013195 -0.019699</pose>
+          <velocity>-0.00254 -0.004005 -0.023551 -0.170607 -0.018818 -0.003258</velocity>
+          <acceleration>-1.8742 -5.6544 -24.6326 -2.68124 -0.573741 2.08553</acceleration>
+          <wrench>-0.02643 -0.079738 -0.34737 0 -0 0</wrench>
+        </link>
+      </model>
+      <light name='sun'>
+        <pose>0 0 10 0 -0 0</pose>
+      </light>
+    </state>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>3.36963 -2.28742 1.38487 0 0.275643 2.35619</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+  </world>
+</sdf>
