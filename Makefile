@@ -8,7 +8,10 @@ else
 	CONTAINER = yahboom_humble_amd64
 endif
 
-.PHONY: up down build sim sim-headless shell clean
+WS_DIR = /home/user/sim_ws
+VENDOR_SETUP = /home/user/vendor_ws/install/setup.bash
+
+.PHONY: up down build builds sim sim-headless shell clean
 
 # Запуск контейнера в фоне под нужную платформу
 up:
@@ -18,17 +21,21 @@ up:
 down:
 	docker compose --profile $(PROFILE) down
 
-# Пересборка ROS 2 рабочего пространства внутри контейнера
+# Полная сборка всех пакетов sim_ws
+build:
+	docker exec -it $(CONTAINER) bash -c "mkdir -p $(WS_DIR)/src/yahboomcar_gazebo/rviz && source $(VENDOR_SETUP) && cd $(WS_DIR) && colcon build --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3"
+
+# Быстрая пересборка только пакета yahboomcar_gazebo
 builds:
-	docker exec -it $(CONTAINER) bash -c "mkdir -p /home/user/sim_ws/src/yahboomcar_gazebo/rviz && source /home/user/vendor_ws/install/setup.bash && cd /home/user/sim_ws && colcon build --symlink-install --packages-select yahboomcar_gazebo --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3"
+	docker exec -it $(CONTAINER) bash -c "mkdir -p $(WS_DIR)/src/yahboomcar_gazebo/rviz && source $(VENDOR_SETUP) && cd $(WS_DIR) && colcon build --symlink-install --packages-select yahboomcar_gazebo --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3"
 
 # Запуск симуляции с графическим окном Gazebo
 sim:
-	docker exec -it $(CONTAINER) bash -c "source /ros2_ws/sim_ws/install/setup.bash && ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py"
+	docker exec -it $(CONTAINER) bash -c "source $(VENDOR_SETUP) && source $(WS_DIR)/install/setup.bash && ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py"
 
 # Запуск симуляции без окна Gazebo (быстрый режим для алгоритмов)
 sim-headless:
-	docker exec -it $(CONTAINER) bash -c "source /ros2_ws/sim_ws/install/setup.bash && ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py gui:=false"
+	docker exec -it $(CONTAINER) bash -c "source $(VENDOR_SETUP) && source $(WS_DIR)/install/setup.bash && ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py gui:=false"
 
 # Вход в терминал контейнера
 shell:
