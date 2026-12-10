@@ -6,17 +6,12 @@ import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 from std_msgs.msg import String
-from ament_index_python.packages import get_package_share_directory
 from ultralytics import YOLO
-
 
 class VisionDetectorNode(Node):
     def __init__(self):
         super().__init__("vision_detector_node")
-
-        pkg_share = get_package_share_directory("yahboomcar_gazebo")
-        default_model = os.path.join(pkg_share, "models", "best.pt")
-
+        default_model = "/ros2_ws/weights/best.pt" if os.path.exists("/ros2_ws/weights/best.pt") else "/home/user/weights/best.pt"
         self.declare_parameter("model_path", default_model)
         self.declare_parameter("conf_threshold", 0.5)
         self.declare_parameter("publish_annotated", True)
@@ -31,11 +26,9 @@ class VisionDetectorNode(Node):
         self.sub = self.create_subscription(Image, "/image_raw", self.image_callback, 10)
         self.pub_image = self.create_publisher(Image, "/yolo/image_annotated", 10)
         self.pub_det = self.create_publisher(String, "/yolo/detections", 10)
-
-        self.get_logger().info("Узел vision_detector_node запущен. Топики: /yolo/image_annotated, /yolo/detections")
+        self.get_logger().info("Узел vision_detector_node запущен.")
 
     def image_callback(self, msg: Image):
-        # Декодируем Image напрямую через NumPy без конфликтов cv_bridge
         channels = 3 if msg.encoding in ("bgr8", "rgb8") else 1
         frame = np.frombuffer(msg.data, dtype=np.uint8).reshape((msg.height, msg.width, channels))
         if msg.encoding == "rgb8":
@@ -74,7 +67,6 @@ class VisionDetectorNode(Node):
             out_msg.data = annotated.tobytes()
             self.pub_image.publish(out_msg)
 
-
 def main(args=None):
     rclpy.init(args=args)
     node = VisionDetectorNode()
@@ -85,7 +77,6 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
-
 
 if __name__ == "__main__":
     main()
