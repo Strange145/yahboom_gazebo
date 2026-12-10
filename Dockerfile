@@ -31,6 +31,10 @@ RUN printf '#!/bin/bash\nexport DISPLAY=:1\nXvfb :1 -screen 0 1600x900x24 &\nsle
 
 WORKDIR /ros2_ws
 
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
+    pip install --no-cache-dir ultralytics "numpy<2"
+
+
 # Автоматический source всех воркспейсов при открытии любого терминала
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && \
     echo "[ -f /ros2_ws/vendor_ws/install/setup.bash ] && source /ros2_ws/vendor_ws/install/setup.bash" >> ~/.bashrc && \
