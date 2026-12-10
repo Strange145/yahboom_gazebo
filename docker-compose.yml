@@ -7,6 +7,8 @@ x-common: &common-config
   volumes:
     - ./workspaces/vendor_ws:/ros2_ws/vendor_ws
     - ./workspaces/sim_ws:/ros2_ws/sim_ws
+    - ./weights:/ros2_ws/weights
+
   stdin_open: true
   tty: true
   command: /start_vnc.sh
