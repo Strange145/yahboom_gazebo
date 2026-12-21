@@ -9,3 +9,6 @@ yolo_dataset/
 **/core
 *.dat
 *.DS_Store
+lr4_results/
+lr3_results/
+.obsidian/

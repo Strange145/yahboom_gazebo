@@ -14,7 +14,10 @@ RUN apt-get update && apt-get install -y \
     ros-humble-robot-localization \
     ros-humble-imu-complementary-filter \
     ros-humble-teleop-twist-keyboard \
+    ros-humble-slam-toolbox \
+    ros-humble-nav2-map-server \
     python3-pykdl \
+    mesa-utils \
     python3-pip \
     xvfb \
     x11vnc \
@@ -23,6 +26,8 @@ RUN apt-get update && apt-get install -y \
     dbus-x11 \
     novnc \
     websockify \
+    ros-humble-turtlebot3-description \
+    ros-humble-turtlebot3-gazebo \
     && rm -rf /var/lib/apt/lists/*
 
 # Скрипт запуска рабочего стола XFCE4 и веб-доступа noVNC (порт 8080)
@@ -31,8 +36,12 @@ RUN printf '#!/bin/bash\nexport DISPLAY=:1\nXvfb :1 -screen 0 1600x900x24 &\nsle
 
 WORKDIR /ros2_ws
 
-RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu && \
-    pip install --no-cache-dir ultralytics "numpy<2"
+# PyTorch: по умолчанию CPU-сборка; профиль nvidia передаёт индекс с CUDA.
+# polars[rtcompat] — сборка без AVX: обычная падает (Segmentation fault) при обучении YOLO
+# под эмуляцией amd64 на Mac (Rosetta), когда Ultralytics читает results.csv.
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir torch torchvision --index-url ${TORCH_INDEX_URL} && \
+    pip install --no-cache-dir ultralytics "polars[rtcompat]" "numpy<2" "setuptools==58.2.0"
 
 
 # Автоматический source всех воркспейсов при открытии любого терминала

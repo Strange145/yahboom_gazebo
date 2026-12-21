@@ -1,50 +1,102 @@
+# Профили (выбираются в Makefile автоматически, вручную: make up PROFILE=<имя>):
+#   mac    — Apple Silicon, рабочий стол в браузере (noVNC), программный рендер
+#   amd64  — любой x86 ПК (Windows/Linux/ВМ), noVNC, программный рендер — запасной вариант
+#   igpu   — Linux + встроенная графика Intel/AMD, окна Gazebo на рабочем столе хоста
+#   nvidia — Linux + NVIDIA (нужен nvidia-container-toolkit), окна на рабочем столе хоста
+
 x-common: &common-config
-  build: .
+  build: &build-config
+    context: .
+  image: yahboom_humble:cpu
   ipc: host
   privileged: true
+  stdin_open: true
+  tty: true
+
+# Рабочий стол XFCE внутри контейнера, доступ из браузера http://localhost:8080/vnc.html
+x-novnc: &novnc-config
+  <<: *common-config
   ports:
     - "8080:8080"
+  command: /start_vnc.sh
   volumes:
     - ./workspaces/vendor_ws:/ros2_ws/vendor_ws
     - ./workspaces/sim_ws:/ros2_ws/sim_ws
     - ./weights:/ros2_ws/weights
+    - ./workspaces/yolo_dataset:/ros2_ws/yolo_dataset
 
-  stdin_open: true
-  tty: true
-  command: /start_vnc.sh
+x-software-gl: &software-gl
+  DISPLAY: ":1"
+  QT_X11_NO_MITSHM: "1"
+  LIBGL_ALWAYS_SOFTWARE: "1"
+  GALLIUM_DRIVER: llvmpipe
+  MESA_GL_VERSION_OVERRIDE: "3.3"
+  SDL_AUDIODRIVER: dummy
+  GAZEBO_MODEL_DATABASE_URI: ""
+
+# Окна рисуются X-сервером хоста, рендер идёт на GPU (перед запуском: xhost +local:root)
+x-hostx: &hostx-config
+  <<: *common-config
+  network_mode: host
+  command: bash
+  volumes:
+    - ./workspaces/vendor_ws:/ros2_ws/vendor_ws
+    - ./workspaces/sim_ws:/ros2_ws/sim_ws
+    - ./weights:/ros2_ws/weights
+    - ./workspaces/yolo_dataset:/ros2_ws/yolo_dataset
+    - /tmp/.X11-unix:/tmp/.X11-unix:rw
 
 services:
-  # MacBook M
+  # MacBook на Apple Silicon (образ amd64 через эмуляцию)
   yahboom_mac:
-    <<: *common-config
+    <<: *novnc-config
     platform: linux/amd64
     profiles: ["mac"]
     container_name: yahboom_humble_mac
-    environment:
-      - DISPLAY=:1
-      - QT_X11_NO_MITSHM=1
-      - LIBGL_ALWAYS_SOFTWARE=1
-      - GALLIUM_DRIVER=llvmpipe
-      - MESA_GL_VERSION_OVERRIDE=3.3
-      - SDL_AUDIODRIVER=dummy
-      - GAZEBO_MODEL_DATABASE_URI=
+    environment: *software-gl
 
-  # Linux + NVIDIA GPU 
+  # Любой x86 ПК без поддержки GPU в Docker (Windows Docker Desktop, ВМ, Linux)
+  yahboom_amd64:
+    <<: *novnc-config
+    profiles: ["amd64"]
+    container_name: yahboom_humble_amd64
+    environment: *software-gl
+
+  # Linux + встроенная графика Intel/AMD (Mesa, /dev/dri доступен через privileged)
+  yahboom_igpu:
+    <<: *hostx-config
+    profiles: ["igpu"]
+    container_name: yahboom_humble_igpu
+    environment:
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+      SDL_AUDIODRIVER: dummy
+      GAZEBO_MODEL_DATABASE_URI: ""
+
+  # Linux + NVIDIA GPU: рендер Gazebo и YOLO (PyTorch с CUDA)
   yahboom_nvidia:
-    <<: *common-config
+    <<: *hostx-config
+    build:
+      <<: *build-config
+      args:
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu121
+    image: yahboom_humble:cuda
     profiles: ["nvidia"]
     container_name: yahboom_humble_nvidia
     environment:
-      - DISPLAY=:1
-      - QT_X11_NO_MITSHM=1
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=all
-      - SDL_AUDIODRIVER=dummy
-      - GAZEBO_MODEL_DATABASE_URI=
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: all
+      # Ноутбуки с гибридной графикой: рендерить на NVIDIA, а не на встройке
+      __NV_PRIME_RENDER_OFFLOAD: "1"
+      __GLX_VENDOR_LIBRARY_NAME: nvidia
+      SDL_AUDIODRIVER: dummy
+      GAZEBO_MODEL_DATABASE_URI: ""
     deploy:
       resources:
         reservations:
           devices:
             - driver: nvidia
-              count: 1
+              count: all
               capabilities: [gpu]
