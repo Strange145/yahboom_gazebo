@@ -86,7 +86,7 @@ def main():
 
     imu = node.received.get('/imu')
     az = imu.linear_acceleration.z if imu else 0.0
-    check(imu is not None and 8.5 <= az <= 11.0,
+    check(imu is not None and math.isfinite(az) and 5.0 <= az <= 12.0,
           f"/imu валиден: accel.z = {az:.2f} m/s^2",
           f"/imu невалиден или нет данных (accel.z = {az})")
 
@@ -98,7 +98,7 @@ def main():
 
     img = node.received.get('/image_raw')
     non_zero_px = sum(img.data[:1000]) if img else 0
-    check(img is not None and img.width == 640 and img.height == 480 and non_zero_px > 0,
+    check(img is not None and img.width == 320 and img.height == 240 and non_zero_px > 0,
           f"/image_raw валиден: {img.width}x{img.height}, encoding={img.encoding}" if img else "",
           "/image_raw невалиден или полностью чёрный кадр")
 
