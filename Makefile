@@ -8,6 +8,8 @@ UNAME_S := $(shell uname -s)
 
 ifeq ($(UNAME_M),arm64)
 	DEFAULT_PROFILE = mac
+else ifneq ($(shell grep -qi microsoft /proc/version 2>/dev/null && echo wsl),)
+	DEFAULT_PROFILE = amd64
 else ifneq ($(shell command -v nvidia-smi 2>/dev/null),)
 	DEFAULT_PROFILE = nvidia
 else ifeq ($(and $(filter Linux,$(UNAME_S)),$(wildcard /dev/dri),$(DISPLAY)),)

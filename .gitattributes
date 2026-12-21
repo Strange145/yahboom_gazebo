@@ -1,0 +1,9 @@
+# Скрипты и конфиги запускаются в Linux-контейнере: переводы строк только LF
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pt binary
+*.pgm binary
+*.stl binary
+*.dae binary
+*.pdf binary

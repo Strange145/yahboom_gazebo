@@ -33,9 +33,11 @@
 | `mac` | Apple Silicon | браузер, <http://localhost:8080/vnc.html> | программный |
 | `nvidia` | x86 + есть `nvidia-smi` | рабочий стол Linux | GPU NVIDIA, YOLO на CUDA |
 | `igpu` | x86 Linux + `/dev/dri` + запущенный X/Wayland | рабочий стол Linux | встроенная Intel/AMD (Mesa) |
-| `amd64` | всё остальное (Windows, ВМ) | браузер, <http://localhost:8080/vnc.html> | программный |
+| `amd64` | Windows (WSL2) и всё остальное, например ВМ | браузер, <http://localhost:8080/vnc.html> | программный |
 
 Для `nvidia` на хосте нужны драйвер NVIDIA и [nvidia-container-toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html). Для `igpu` и `nvidia` `make up` выполняет `xhost +local:root`, чтобы контейнер мог открыть окна на рабочем столе. Если GPU-профиль не заработал, запасной вариант - `make up PROFILE=amd64`.
+
+На Windows нужны Docker Desktop с бэкендом WSL2 и Ubuntu в WSL2 (`wsl --install -d Ubuntu`). В настройках Docker Desktop включите Resources → WSL integration для Ubuntu. Клонируйте репозиторий и запускайте `make` из терминала Ubuntu, в домашней папке WSL (`~/`), а не на диске `C:`: так файлы не получат переводы строк Windows и не будут медленно читаться контейнером. `make` ставится командой `sudo apt install make`. Окна открываются в браузере Windows по адресу <http://localhost:8080/vnc.html>.
 
 Проверить, что рендер идёт на GPU (внутри `make shell`): `glxinfo -B | grep renderer` - не должно быть `llvmpipe`.
 
