@@ -1,8 +1,8 @@
 # Профили (выбираются в Makefile автоматически, вручную: make up PROFILE=<имя>):
-#   mac    — Apple Silicon, рабочий стол в браузере (noVNC), программный рендер
-#   amd64  — любой x86 ПК (Windows/Linux/ВМ), noVNC, программный рендер — запасной вариант
-#   igpu   — Linux + встроенная графика Intel/AMD, окна Gazebo на рабочем столе хоста
-#   nvidia — Linux + NVIDIA (нужен nvidia-container-toolkit), окна на рабочем столе хоста
+#   mac    - Apple Silicon, рабочий стол в браузере (noVNC), программный рендер
+#   amd64  - любой x86 ПК (Windows/Linux/ВМ), noVNC, программный рендер - запасной вариант
+#   igpu   - Linux + встроенная графика Intel/AMD, окна Gazebo на рабочем столе хоста
+#   nvidia - Linux + NVIDIA (нужен nvidia-container-toolkit), окна на рабочем столе хоста
 
 x-common: &common-config
   build: &build-config
@@ -20,7 +20,6 @@ x-novnc: &novnc-config
     - "8080:8080"
   command: /start_vnc.sh
   volumes:
-    - ./workspaces/vendor_ws:/ros2_ws/vendor_ws
     - ./workspaces/sim_ws:/ros2_ws/sim_ws
     - ./weights:/ros2_ws/weights
     - ./workspaces/yolo_dataset:/ros2_ws/yolo_dataset
@@ -40,7 +39,6 @@ x-hostx: &hostx-config
   network_mode: host
   command: bash
   volumes:
-    - ./workspaces/vendor_ws:/ros2_ws/vendor_ws
     - ./workspaces/sim_ws:/ros2_ws/sim_ws
     - ./weights:/ros2_ws/weights
     - ./workspaces/yolo_dataset:/ros2_ws/yolo_dataset

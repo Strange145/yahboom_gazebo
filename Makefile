@@ -1,8 +1,8 @@
 # Профиль docker compose выбирается автоматически, но его можно задать явно:
-#   make up PROFILE=amd64   — любой x86 ПК (Windows/Linux), noVNC, программный рендер
-#   make up PROFILE=igpu    — Linux + встроенная графика Intel/AMD, окна на рабочем столе хоста
-#   make up PROFILE=nvidia  — Linux + NVIDIA (nvidia-container-toolkit), окна на рабочем столе хоста
-#   make up PROFILE=mac     — Apple Silicon, noVNC, программный рендер
+#   make up PROFILE=amd64   - любой x86 ПК (Windows/Linux), noVNC, программный рендер
+#   make up PROFILE=igpu    - Linux + встроенная графика Intel/AMD, окна на рабочем столе хоста
+#   make up PROFILE=nvidia  - Linux + NVIDIA (nvidia-container-toolkit), окна на рабочем столе хоста
+#   make up PROFILE=mac     - Apple Silicon, noVNC, программный рендер
 UNAME_M := $(shell uname -m)
 UNAME_S := $(shell uname -s)
 
@@ -19,14 +19,13 @@ endif
 PROFILE ?= $(DEFAULT_PROFILE)
 CONTAINER = yahboom_humble_$(PROFILE)
 
-# Универсальное определение базовой директории воркспейсов (/ros2_ws или /home/user)
-ENV_PATHS = BASE_DIR=$$([ -d /ros2_ws/vendor_ws ] && echo /ros2_ws || echo /home/user); \
-            VENDOR_SETUP=$$BASE_DIR/vendor_ws/install/setup.bash; \
+# Базовая директория воркспейса (/ros2_ws или /home/user)
+ENV_PATHS = BASE_DIR=$$([ -d /ros2_ws/sim_ws ] && echo /ros2_ws || echo /home/user); \
             SIM_WS=$$BASE_DIR/sim_ws
 
 # Окружение ROS внутри контейнера и запуск команды в нём (-t только при наличии терминала)
 TTY := $(shell [ -t 0 ] && echo -it || echo -i)
-ROS_ENV = $(ENV_PATHS); source $$VENDOR_SETUP && source $$SIM_WS/install/setup.bash
+ROS_ENV = $(ENV_PATHS); source /opt/ros/humble/setup.bash && source $$SIM_WS/install/setup.bash
 ROS_EXEC = docker exec $(TTY) $(CONTAINER) bash -c
 SIM_LAUNCH = ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py
 HOUSE_WORLD = world:=/opt/ros/humble/share/turtlebot3_gazebo/worlds/turtlebot3_house.world x_pose:=-2.0 y_pose:=-0.5 yaw:=0.0
@@ -34,8 +33,8 @@ COLCON_ARGS = --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/pytho
 
 ROBOT_MODEL ?= detailed
 
-.PHONY: up down image profile build-vendor build builds run run-light run-headless run-headless-light run-house run-house-light \
-        yolo yolo-fast view dataset dataset-check train rviz run-drive drive drive-log drive-view slam map-save mcl mcl-plot teleop shell clean
+.PHONY: up down image profile build builds run run-light run-headless run-headless-light run-house run-house-light \
+        yolo yolo-fast view dataset dataset-check train rviz run-drive drive drive-log drive-view search search-plot slam map-save mcl mcl-plot teleop shell clean
 
 # Запуск контейнера в фоне под нужную платформу
 up:
@@ -59,18 +58,13 @@ down:
 profile:
 	@echo "$(PROFILE)"
 
-# Сборка нужных симуляции пакетов vendor_ws (описание робота и меши)
-VENDOR_PKGS = yahboomcar_description
-build-vendor:
-	$(ROS_EXEC) '$(ENV_PATHS); source /opt/ros/humble/setup.bash && cd $$BASE_DIR/vendor_ws && colcon build --packages-select $(VENDOR_PKGS) $(COLCON_ARGS)'
-
-# Полная сборка: vendor_ws (нужные пакеты) + sim_ws
-build: build-vendor
-	$(ROS_EXEC) '$(ENV_PATHS); mkdir -p $$SIM_WS/src/yahboomcar_gazebo/rviz && source $$VENDOR_SETUP && cd $$SIM_WS && colcon build $(COLCON_ARGS)'
+# Сборка всех пакетов sim_ws: описание робота (yahboomcar_description) и симуляция (yahboomcar_gazebo)
+build:
+	$(ROS_EXEC) '$(ENV_PATHS); source /opt/ros/humble/setup.bash && cd $$SIM_WS && colcon build $(COLCON_ARGS)'
 
 # Быстрая пересборка пакета yahboomcar_gazebo
 builds:
-	$(ROS_EXEC) '$(ENV_PATHS); mkdir -p $$SIM_WS/src/yahboomcar_gazebo/rviz && source $$VENDOR_SETUP && cd $$SIM_WS && colcon build --packages-select yahboomcar_gazebo $(COLCON_ARGS)'
+	$(ROS_EXEC) '$(ENV_PATHS); source $$SIM_WS/install/setup.bash && cd $$SIM_WS && colcon build --packages-select yahboomcar_gazebo $(COLCON_ARGS)'
 
 # Симуляция Smart City с окном Gazebo (ROBOT_MODEL=detailed|light)
 run:
@@ -94,7 +88,7 @@ run-house:
 run-house-light:
 	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) $(HOUSE_WORLD) robot_model:=light'
 
-# Модель YOLO: best.pt — эталонная (Markup, sign, traffic light), yolo_sim.pt — дообученная в ЛР2
+# Модель YOLO: best.pt - эталонная (Markup, sign, traffic light), yolo_sim.pt - дообученная в ЛР2
 YOLO_MODEL ?= /ros2_ws/weights/best.pt
 
 # Узел распознавания YOLO с визуализацией (/yolo/image_annotated и /yolo/detections)
@@ -105,7 +99,7 @@ yolo:
 yolo-fast:
 	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 run yahboomcar_gazebo vision_detector_node.py --ros-args -p model_path:=$(YOLO_MODEL) -p publish_annotated:=false'
 
-# Просмотр изображений (по умолчанию — кадры YOLO с рамками)
+# Просмотр изображений (по умолчанию - кадры YOLO с рамками)
 VIEW_TOPIC ?= /yolo/image_annotated
 view:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run rqt_image_view rqt_image_view $(VIEW_TOPIC)'
@@ -137,7 +131,7 @@ slam:
 # ЛР4, часть 1: сохранение карты в workspaces/sim_ws/maps/$(MAP_NAME).pgm/.yaml
 MAP_NAME ?= lr4_map
 map-save:
-	$(ROS_EXEC) '$(ROS_ENV) && mkdir -p $$SIM_WS/maps && ros2 run nav2_map_server map_saver_cli -t /map -f $$SIM_WS/maps/$(MAP_NAME)'
+	$(ROS_EXEC) '$(ROS_ENV) && mkdir -p $$SIM_WS/maps && ros2 run nav2_map_server map_saver_cli -t /map -f $$SIM_WS/maps/$(MAP_NAME) --ros-args -p save_map_timeout:=10.0'
 
 # ЛР4, часть 2: фильтр частиц на сохранённой карте (параметры: MCL_ARGS="init_mode:=global num_particles:=2000")
 MCL_ARGS ?=
@@ -148,12 +142,12 @@ mcl:
 mcl-plot:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo plot_mcl_log.py $$SIM_WS/lr4_results/mcl.csv'
 
-# ЛР4: старт в правой полосе перед знаком STOP
+# ЛР3: старт в правой полосе перед знаком STOP
 DRIVE_POSE = x_pose:=-1.4 y_pose:=-1.30 yaw:=0.0
 run-drive:
 	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=light $(DRIVE_POSE)'
 
-# ЛР4: YOLO + движение по разметке с остановками (параметры: DRIVE_ARGS="kp:=1.5 speed:=0.15")
+# ЛР3: YOLO + движение по разметке с остановками (параметры: DRIVE_ARGS="kp:=1.5 speed:=0.15")
 DRIVE_ARGS ?=
 drive:
 	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr3_drive.launch.py $(DRIVE_ARGS)'
@@ -162,6 +156,16 @@ drive:
 DURATION ?= 120
 drive-log:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo drive_logger.py --ros-args -p duration:=$(DURATION).0'
+
+# ЛР5: локализация + YOLO + движение по маршруту + карта объектов
+#   (параметры: SEARCH_ARGS="target:=pedestrian stop_on_target:=true lookahead:=0.5")
+SEARCH_ARGS ?=
+search:
+	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr5_search.launch.py map:=$$SIM_WS/maps/$(MAP_NAME).yaml $(SEARCH_ARGS)'
+
+# ЛР5: рисунок и показатели (workspaces/sim_ws/lr5_results/lr5.png)
+search-plot:
+	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo plot_lr5.py $$SIM_WS/lr5_results $$SIM_WS/maps/$(MAP_NAME).yaml'
 
 # Окно отладки координатора (рамки, зона интереса, ошибка)
 drive-view:

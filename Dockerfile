@@ -37,14 +37,13 @@ RUN printf '#!/bin/bash\nexport DISPLAY=:1\nXvfb :1 -screen 0 1600x900x24 &\nsle
 WORKDIR /ros2_ws
 
 # PyTorch: по умолчанию CPU-сборка; профиль nvidia передаёт индекс с CUDA.
-# polars[rtcompat] — сборка без AVX: обычная падает (Segmentation fault) при обучении YOLO
+# polars[rtcompat] - сборка без AVX: обычная падает (Segmentation fault) при обучении YOLO
 # под эмуляцией amd64 на Mac (Rosetta), когда Ultralytics читает results.csv.
 ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir torch torchvision --index-url ${TORCH_INDEX_URL} && \
     pip install --no-cache-dir ultralytics "polars[rtcompat]" "numpy<2" "setuptools==58.2.0"
 
 
-# Автоматический source всех воркспейсов при открытии любого терминала
+# Автоматический source ROS и воркспейса при открытии любого терминала
 RUN echo "source /opt/ros/humble/setup.bash" >> ~/.bashrc && \
-    echo "[ -f /ros2_ws/vendor_ws/install/setup.bash ] && source /ros2_ws/vendor_ws/install/setup.bash" >> ~/.bashrc && \
     echo "[ -f /ros2_ws/sim_ws/install/setup.bash ] && source /ros2_ws/sim_ws/install/setup.bash" >> ~/.bashrc
