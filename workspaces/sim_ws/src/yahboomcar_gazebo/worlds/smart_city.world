@@ -1564,7 +1564,7 @@
     </model>
     <model name="traffic_light_1">
       <static>0</static>
-      <pose>-0.18 -0.68 0 0 -0 1.5708</pose>
+      <pose>-0.54 -0.68 0 0 -0 1.5708</pose>
       <link name="housing">
         <pose>0 0 0.21 0 -0 0</pose>
         <inertial>
@@ -1823,6 +1823,10 @@
           <effort>50</effort>
           <velocity>20</velocity>
         </limit>
+      </joint>
+      <joint name="traffic_light_1_anchor" type="fixed">
+        <parent>world</parent>
+        <child>housing</child>
       </joint>
       <plugin name="traffic_light_1_ctrl" filename="libgazebo_ros_joint_pose_trajectory.so">
         <ros>
@@ -2093,6 +2097,10 @@
           <velocity>20</velocity>
         </limit>
       </joint>
+      <joint name="traffic_light_2_anchor" type="fixed">
+        <parent>world</parent>
+        <child>housing</child>
+      </joint>
       <plugin name="traffic_light_2_ctrl" filename="libgazebo_ros_joint_pose_trajectory.so">
         <ros>
           <namespace>traffic_light_2</namespace>
@@ -2361,6 +2369,10 @@
           <effort>50</effort>
           <velocity>20</velocity>
         </limit>
+      </joint>
+      <joint name="traffic_light_3_anchor" type="fixed">
+        <parent>world</parent>
+        <child>housing</child>
       </joint>
       <plugin name="traffic_light_3_ctrl" filename="libgazebo_ros_joint_pose_trajectory.so">
         <ros>

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ЛР3: журнал заезда — траектория, состояния координатора и итоговые показатели.
+"""ЛР3: журнал заезда - траектория, состояния координатора и итоговые показатели.
 
   ros2 run yahboomcar_gazebo drive_logger.py --ros-args -p duration:=120.0
-Пишет CSV и PNG (траектория поверх трассы, цвет — состояние) в /ros2_ws/sim_ws/lr3_results/.
+Пишет CSV и PNG (траектория поверх трассы, цвет - состояние) в /ros2_ws/sim_ws/lr3_results/.
 """
 import csv
 import math
@@ -52,7 +52,7 @@ class DriveLogger(Node):
             'время, с': rows[-1][0] - rows[0][0],
             'путь, м': length,
             'остановок': len(stops),
-            'причины остановок': '; '.join(sorted({s[4].split(':', 1)[1].strip().split(' ')[0] for s in stops})),
+            'причины остановок': '; '.join(sorted({s[4].split(':', 1)[1].strip().split(' ')[0].rstrip(':') for s in stops})),
             'потерь разметки': lost,
             'смещение от центра полосы на прямой, см': mean * 100,
             'СКО на прямой, см': std * 100,
@@ -95,7 +95,7 @@ class DriveLogger(Node):
         ax.set_xlabel('x, м')
         ax.set_ylabel('y, м')
         ax.legend(loc='upper left', fontsize=8, markerscale=2)
-        ax.set_title('Траектория робота (цвет — состояние координатора)')
+        ax.set_title('Траектория робота (цвет - состояние координатора)')
         fig.tight_layout()
         fig.savefig(path, dpi=110)
 

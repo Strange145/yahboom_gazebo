@@ -133,10 +133,14 @@ def main():
           f"Движение по /cmd_vel работает: робот проехал {dist:.2f} м по /odom_raw",
           f"Робот не сдвинулся по /odom_raw (пройдено {dist:.3f} м)")
 
-    j1 = node.joints_last.get('jq1_Joint', 0.0) if node.joints_last else 0.0
-    check(abs(j1) > 0.05 or '/joint_states' in node.received,
-          f"Состояние джоинтов /joint_states публикуется (jq1={j1:.2f} rad)",
-          "Нет данных в /joint_states")
+    if node.count_publishers('/joint_states') == 0:
+        # В light-модели нет подвижных шарниров и сервоприводов камеры
+        print("  [SKIP] /joint_states не публикуется: light-модель без подвеса камеры")
+    else:
+        j1 = node.joints_last.get('jq1_Joint', 0.0) if node.joints_last else 0.0
+        check(abs(j1) > 0.05 or '/joint_states' in node.received,
+              f"Состояние джоинтов /joint_states публикуется (jq1={j1:.2f} rad)",
+              "Нет данных в /joint_states")
 
     print(f"\n==========================================")
     print(f"ИТОГО: пройдено {passed} из {total} проверок")

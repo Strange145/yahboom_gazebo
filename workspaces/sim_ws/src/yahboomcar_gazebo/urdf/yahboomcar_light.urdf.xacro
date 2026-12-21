@@ -60,7 +60,8 @@
     </sensor>
   </gazebo>
 
-  <gazebo reference="base_link"><material>Gazebo/Grey</material></gazebo>
+  <!-- Без трения: скорость задаёт planar_move, иначе трение корпуса о пол гасит поворот -->
+  <gazebo reference="base_link"><material>Gazebo/Grey</material><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
   <gazebo reference="camera_link"><material>Gazebo/FlatBlack</material></gazebo>
   <gazebo reference="radar_Link"><material>Gazebo/FlatBlack</material></gazebo>
 </robot>
