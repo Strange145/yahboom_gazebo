@@ -77,20 +77,22 @@ class DriveLogger(Node):
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
         fig, ax = plt.subplots(figsize=(8.4, 6.4))
+        sim = True
         try:
             tex = os.path.join(get_package_share_directory('yahboomcar_gazebo'),
                                'models/smart_city_track/materials/textures/track_tex.png')
             ax.imshow(plt.imread(tex), extent=(-2.1, 2.1, -1.6, 1.6))
         except Exception:
-            pass
+            sim = False                 # реальный робот: подложки нет, масштаб по траектории
         for st, color in STATE_COLORS.items():
             pts = [(r[1], r[2]) for r in self.rows if r[3] == st]
             if pts:
                 ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=3, c=color, label=st)
         if self.rows:
             ax.plot(self.rows[0][1], self.rows[0][2], 'w^', ms=6, mec='k', label='старт')
-        ax.set_xlim(-2.1, 2.1)
-        ax.set_ylim(-1.6, 1.6)
+        if sim:
+            ax.set_xlim(-2.1, 2.1)
+            ax.set_ylim(-1.6, 1.6)
         ax.set_aspect('equal')
         ax.set_xlabel('x, м')
         ax.set_ylabel('y, м')

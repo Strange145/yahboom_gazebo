@@ -36,7 +36,7 @@ COLCON_ARGS = --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/pytho
 ROBOT_MODEL ?= detailed
 
 .PHONY: up down image profile build builds run run-light run-headless run-headless-light run-house run-house-light \
-        yolo yolo-fast view dataset dataset-check train rviz run-drive drive drive-log drive-view search search-plot slam map-save mcl mcl-plot teleop shell clean
+        yolo yolo-fast view dataset dataset-check train rviz run-drive drive drive-log drive-view search search-plot check robot-pack slam map-save mcl mcl-plot teleop shell clean
 
 # Запуск контейнера в фоне под нужную платформу
 up:
@@ -168,6 +168,23 @@ search:
 # ЛР5: рисунок и показатели (workspaces/sim_ws/lr5_results/lr5.png)
 search-plot:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo plot_lr5.py $$SIM_WS/lr5_results $$SIM_WS/maps/$(MAP_NAME).yaml'
+
+# Архив для реального робота MicroROS-Pi5: скрипты узлов, веса и robot.sh (запуск в контейнере робота)
+ROBOT_SCRIPTS = vision_detector_node.py lane_follower_node.py drive_logger.py particle_filter_node.py \
+                mcl_core.py mcl_student.py route_follower_node.py object_mapper_node.py lr5_core.py lr5_student.py \
+                check_student.py real_robot_bridge.py plot_mcl_log.py plot_lr5.py
+robot-pack:
+	@rm -rf build_robot && mkdir -p build_robot/robot_labs/scripts build_robot/robot_labs/weights
+	@cp workspaces/robot/robot.sh build_robot/robot_labs/
+	@cd workspaces/sim_ws/src/yahboomcar_gazebo/scripts && cp $(ROBOT_SCRIPTS) ../../../../../build_robot/robot_labs/scripts/
+	@cp weights/best.pt build_robot/robot_labs/weights/
+	@COPYFILE_DISABLE=1 tar --no-xattrs -czf robot_labs.tar.gz -C build_robot robot_labs && rm -rf build_robot
+	@echo "Готово: robot_labs.tar.gz. Скопируйте на робота: scp robot_labs.tar.gz pi@<IP робота>:~/"
+
+# Автотест заготовок студента: make check LAB=lr4 (mcl_student.py) или LAB=lr5 (lr5_student.py)
+LAB ?= lr4
+check:
+	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo check_student.py $(LAB) $(CHECK_ARGS)'
 
 # Окно отладки координатора (рамки, зона интереса, ошибка)
 drive-view:
