@@ -11,7 +11,7 @@ install(
 install(
   PROGRAMS scripts/microros_sim_bridge.py scripts/test_sim_topics.py scripts/collect_yolo_dataset.py scripts/auto_drive_record.py
            scripts/particle_filter_node.py scripts/mcl_core.py scripts/plot_mcl_log.py
-           scripts/lane_follower_node.py scripts/show_yolo_labels.py scripts/drive_logger.py
+           scripts/lane_follower_node.py scripts/show_yolo_labels.py scripts/drive_logger.py scripts/route_follower_node.py scripts/object_mapper_node.py scripts/plot_lr5.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
