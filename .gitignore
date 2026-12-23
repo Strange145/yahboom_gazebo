@@ -18,3 +18,9 @@ robot_labs.tar.gz
 # Методички хранятся локально
 workspaces/labs/
 workspaces/labs_word/
+
+# Решения лабораторных (только у преподавателя)
+workspaces/sim_ws/src/lab_solutions/
+
+# Модели, обученные студентом в ЛР2
+weights/yolo_lr2*

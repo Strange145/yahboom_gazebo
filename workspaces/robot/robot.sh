@@ -1,46 +1,40 @@
 #!/bin/bash
-# Запуск узлов ЛР3-ЛР5 на реальном роботе Yahboom MicroROS-Pi5.
-# Выполняется в Docker-контейнере робота (ssh на робота, затем ./ros2_humble.sh), из папки архива.
-# Перед этим на роботе запущены агент micro-ROS и bringup (см. методички, раздел «Реальный робот»).
+# Запуск узлов студента на роботе Yahboom MicroROS-Pi5 (внутри Docker-контейнера робота)
+#   bash robot.sh check                          топики, TF, библиотеки
+#   bash robot.sh camera                         TF камеры и /camera_info (если драйвер их не даёт)
+#   bash robot.sh node <модуль> [параметры]      узел из пакета студента, например  node lane_follower -p kp:=2.0
+#   bash robot.sh drive-log [секунды]            журнал заезда ЛР3
+#   bash robot.sh lr4-tools [карта.yaml]         карта /map и журнал локализации (/odom_noisy = /odom_raw)
+#   bash robot.sh lr5-tools [карта.yaml]         то же + журналы маршрута и карты объектов
+#   bash robot.sh stop                           остановить всё и робота
 #
-#   bash robot.sh check                      проверить топики, TF и библиотеки
-#   bash robot.sh camera                     TF камеры и /camera_info (если драйвер их не даёт)
-#   bash robot.sh lr3 [параметры]            движение по разметке (детектор + координатор)
-#   bash robot.sh lr3-log [секунды]          журнал заезда ЛР3
-#   bash robot.sh lr4 [карта.yaml] [параметры]   фильтр частиц на карте
-#   bash robot.sh lr5 "x1,y1 x2,y2 ..." [карта.yaml] [параметры]   маршрут и карта объектов
-#   bash robot.sh stop                       остановить узлы и робота
-#
-# Параметры передаются как в ROS: -p имя:=значение, например  bash robot.sh lr4 map.yaml -p impl:=student
+# Модуль - имя файла узла без .py. Параметры передаются как в ROS: -p имя:=значение
 cd "$(dirname "$0")"
 DIR=$(pwd)
 S=$DIR/scripts
 RES=$DIR/results
 LOGS=$DIR/logs
+PKG=$(cat "$DIR/package_name")
+export PYTHONPATH="$DIR:$PYTHONPATH"
 mkdir -p "$RES" "$LOGS"
-# Эталонная модель обучена на реальном полигоне. Быстрее на процессоре Pi - формат OpenVINO:
-#   yolo export model=weights/best.pt format=openvino imgsz=320,  затем MODEL=weights/best_openvino_model bash robot.sh ...
-MODEL=${MODEL:-$DIR/weights/best.pt}
 DEFAULT_MAP=/root/yahboomcar_ws/src/yahboomcar_nav/maps/yahboom_map.yaml   # куда сохраняет карту курс Yahboom
-COMMON="-p use_sim_time:=false"
 
-run() {   # run имя скрипт параметры... - запуск узла в фоне с журналом
+run() {   # run имя скрипт параметры... - служебный узел в фоне с журналом
     local name=$1; shift
     python3 "$S/$1" --ros-args "${@:2}" > "$LOGS/$name.log" 2>&1 &
     echo $! >> "$LOGS/pids"
     echo "запущен $name (журнал logs/$name.log)"
 }
 
-wait_all() {
-    echo "Ctrl+C - остановить"
-    trap 'bash "$DIR/robot.sh" stop; exit 0' INT
-    wait
+tools() {   # карта и журнал локализации
+    run map map_publisher.py -p map_yaml:="$1"
+    run mcl_monitor mcl_monitor.py -p odom_scale_trans:=1.0 -p odom_scale_rot:=1.0 -p csv_path:="$RES/mcl.csv"
 }
 
 case "$1" in
 check)
     ok=1
-    for m in numpy cv2 yaml PIL scipy matplotlib ultralytics; do
+    for m in numpy cv2 yaml PIL scipy matplotlib ultralytics openvino; do
         python3 -c "import $m" 2>/dev/null && echo "  [OK]   python: $m" || { echo "  [НЕТ]  python: $m  (pip3 install $m)"; ok=0; }
     done
     topics=$(timeout 10 ros2 topic list 2>/dev/null)
@@ -51,7 +45,6 @@ check)
         timeout 5 ros2 run tf2_ros tf2_echo base_footprint $f 2>/dev/null | grep -q Translation \
             && echo "  [OK]   TF base_footprint -> $f" || { echo "  [НЕТ]  TF base_footprint -> $f"; ok=0; }
     done
-    [ -e "$MODEL" ] && echo "  [OK]   модель $MODEL" || { echo "  [НЕТ]  модель $MODEL"; ok=0; }
     [ $ok = 1 ] && echo "Всё готово" || echo "Есть проблемы: см. [НЕТ] выше и раздел «Реальный робот» методички"
     ;;
 camera)
@@ -65,38 +58,19 @@ camera)
     fi
     echo "TF base_link -> camera_link: x=$CX z=$CZ pitch=$PITCH"
     ;;
-lr3)
-    shift
-    run detector vision_detector_node.py -p model_path:="$MODEL" -p publish_annotated:=false
-    # Камера робота 640×480 против 320×240 в симуляции: пиксельные пороги ×2 по стороне, площади ×4
-    run lane_follower lane_follower_node.py -p focal_px:=554.0 -p min_area:=240 -p max_area:=10000 \
-        -p light_min_height:=28 "$@"
-    wait_all
+node)
+    [ -f "$DIR/$PKG/$2.py" ] || { echo "Нет узла $PKG/$2.py. Есть:"; ls "$DIR/$PKG" | grep '\.py$'; exit 1; }
+    python3 -c "import sys; from importlib import import_module; import_module('$PKG.$2').main()" --ros-args "${@:3}"
     ;;
-lr3-log)
+drive-log)
     python3 "$S/drive_logger.py" --ros-args -p duration:="${2:-120}.0" -p out:="$RES/drive"
     ;;
-lr4)
-    shift
-    MAP=$DEFAULT_MAP; case "$1" in *.yaml) MAP=$1; shift ;; esac
-    # Рама map из SLAM начинается в позе робота при построении карты: поставьте робота туда же
-    run particle_filter particle_filter_node.py $COMMON -p map_yaml:="$MAP" \
-        -p initial_x:=0.0 -p initial_y:=0.0 -p initial_yaw:=0.0 \
-        -p odom_scale_trans:=1.0 -p odom_scale_rot:=1.0 -p csv_path:="$RES/mcl.csv" "$@"
-    wait_all
+lr4-tools)
+    tools "${2:-$DEFAULT_MAP}"
     ;;
-lr5)
-    ROUTE=$2
-    [ -z "$ROUTE" ] && { echo 'Укажите маршрут: bash robot.sh lr5 "x1,y1 x2,y2 ..." [карта.yaml]'; exit 1; }
-    shift 2
-    MAP=$DEFAULT_MAP; case "$1" in *.yaml) MAP=$1; shift ;; esac
-    run particle_filter particle_filter_node.py $COMMON -p map_yaml:="$MAP" \
-        -p initial_x:=0.0 -p initial_y:=0.0 -p initial_std_xy:=0.05 -p initial_std_yaw:=0.05 \
-        -p odom_scale_trans:=1.0 -p odom_scale_rot:=1.0 -p csv_path:="$RES/mcl.csv" "$@"
-    run detector vision_detector_node.py -p model_path:="$MODEL" -p publish_annotated:=false
-    run route_follower route_follower_node.py $COMMON -p route:="$ROUTE" -p csv_path:="$RES/route.csv" "$@"
-    run object_mapper object_mapper_node.py $COMMON -p use_ground_truth:=false -p csv_path:="$RES/objects.csv" "$@"
-    wait_all
+lr5-tools)
+    tools "${2:-$DEFAULT_MAP}"
+    run search_monitor search_monitor.py -p out_dir:="$RES" -p use_ground_truth:=false
     ;;
 stop)
     [ -f "$LOGS/pids" ] && { kill $(cat "$LOGS/pids") 2>/dev/null; rm -f "$LOGS/pids"; }
@@ -104,6 +78,6 @@ stop)
     echo "узлы остановлены, робот стоит"
     ;;
 *)
-    sed -n 2,15p "$0"
+    sed -n 2,11p "$0"
     ;;
 esac
