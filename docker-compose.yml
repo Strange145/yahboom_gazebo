@@ -77,7 +77,7 @@ services:
     build:
       <<: *build-config
       args:
-        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu121
+        TORCH_INDEX_URL: https://download.pytorch.org/whl/cu126
     image: yahboom_humble:cuda
     profiles: ["nvidia"]
     container_name: yahboom_humble_nvidia

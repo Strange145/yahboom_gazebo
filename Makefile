@@ -28,7 +28,9 @@ ENV_PATHS = BASE_DIR=$$([ -d /ros2_ws/sim_ws ] && echo /ros2_ws || echo /home/us
 # Окружение ROS внутри контейнера и запуск команды в нём (-t только при наличии терминала)
 TTY := $(shell [ -t 0 ] && echo -it || echo -i)
 ROS_ENV = $(ENV_PATHS); source /opt/ros/humble/setup.bash && source $$SIM_WS/install/setup.bash
-ROS_EXEC = docker exec $(TTY) $(CONTAINER) bash -c
+# Без адреса D-Bus окна Qt (Gazebo, RViz2, rqt) в docker exec зависают при запуске, поэтому шина отключена
+DOCKER_EXEC = docker exec $(TTY) -e DBUS_SESSION_BUS_ADDRESS=disabled: $(CONTAINER)
+ROS_EXEC = $(DOCKER_EXEC) bash -c
 SIM_LAUNCH = ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py
 HOUSE_WORLD = world:=/opt/ros/humble/share/turtlebot3_gazebo/worlds/turtlebot3_house.world x_pose:=-2.0 y_pose:=-0.5 yaw:=0.0
 COLCON_ARGS = --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
@@ -36,7 +38,8 @@ COLCON_ARGS = --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/pytho
 ROBOT_MODEL ?= detailed
 
 .PHONY: up down image profile build builds run run-light run-headless run-headless-light run-house run-house-light \
-        yolo yolo-fast view dataset dataset-check train rviz run-drive drive drive-log drive-view search search-plot check robot-pack slam map-save mcl mcl-plot teleop shell clean
+        view dataset dataset-check rviz run-drive drive-log slam map-save lr4-tools mcl-plot lr5-tools search-plot \
+        robot-pack teleop shell clean
 
 # Запуск контейнера в фоне под нужную платформу
 up:
@@ -90,37 +93,19 @@ run-house:
 run-house-light:
 	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) $(HOUSE_WORLD) robot_model:=light'
 
-# Модель YOLO: best.pt - эталонная (Markup, sign, traffic light), yolo_sim.pt - дообученная в ЛР2
-YOLO_MODEL ?= /ros2_ws/weights/best.pt
-
-# Узел распознавания YOLO с визуализацией (/yolo/image_annotated и /yolo/detections)
-yolo:
-	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 run yahboomcar_gazebo vision_detector_node.py --ros-args -p model_path:=$(YOLO_MODEL)'
-
-# YOLO без отрисовки рамок (экономия CPU, только /yolo/detections)
-yolo-fast:
-	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 run yahboomcar_gazebo vision_detector_node.py --ros-args -p model_path:=$(YOLO_MODEL) -p publish_annotated:=false'
-
-# Просмотр изображений (по умолчанию - кадры YOLO с рамками)
+# Просмотр изображений (по умолчанию - кадры с рамками от узла детектора)
 VIEW_TOPIC ?= /yolo/image_annotated
 view:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run rqt_image_view rqt_image_view $(VIEW_TOPIC)'
 
-# ЛР2: автоматический сбор и разметка датасета в workspaces/yolo_dataset/sim
+# ЛР2: сбор кадров и описаний сцены в workspaces/yolo_dataset/raw (рамки вычисляет скрипт студента)
 SAMPLES ?= 400
 dataset:
-	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 run yahboomcar_gazebo collect_yolo_dataset.py --ros-args -p num_samples:=$(SAMPLES)'
+	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo collect_frames.py --ros-args -p num_samples:=$(SAMPLES)'
 
 # ЛР2: картинка с рамками разметки для проверки (workspaces/yolo_dataset/labels_check.png)
 dataset-check:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo show_yolo_labels.py /ros2_ws/yolo_dataset/sim /ros2_ws/yolo_dataset/labels_check.png'
-
-# ЛР2: дообучение эталонной модели на датасете симулятора (TRAIN_ARGS="imgsz=640")
-EPOCHS ?= 50
-TRAIN_MODEL ?= /ros2_ws/weights/best.pt
-TRAIN_ARGS ?=
-train:
-	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c 'cd /ros2_ws/yolo_dataset && yolo detect train model=$(TRAIN_MODEL) data=sim/data.yaml imgsz=320 epochs=$(EPOCHS) batch=16 workers=0 project=/ros2_ws/yolo_dataset/runs name=sim exist_ok=True $(TRAIN_ARGS) && cp runs/sim/weights/best.pt /ros2_ws/weights/yolo_sim.pt && echo "Модель сохранена: weights/yolo_sim.pt"'
 
 # RViz2 для просмотра топиков и детекций
 rviz:
@@ -135,60 +120,46 @@ MAP_NAME ?= lr4_map
 map-save:
 	$(ROS_EXEC) '$(ROS_ENV) && mkdir -p $$SIM_WS/maps && ros2 run nav2_map_server map_saver_cli -t /map -f $$SIM_WS/maps/$(MAP_NAME) --ros-args -p save_map_timeout:=10.0'
 
-# ЛР4, часть 2: фильтр частиц на сохранённой карте (параметры: MCL_ARGS="init_mode:=global num_particles:=2000")
-MCL_ARGS ?=
-mcl:
-	$(ROS_EXEC) '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr4_mcl.launch.py map:=$$SIM_WS/maps/$(MAP_NAME).yaml $(MCL_ARGS)'
+# ЛР4, часть 2: карта, одометрия с ошибкой, журнал и RViz2 (TOOLS_ARGS="odom_scale_rot:=1.3"); сам фильтр пишет студент
+TOOLS_ARGS ?=
+lr4-tools:
+	$(ROS_EXEC) '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr4_tools.launch.py map:=$$SIM_WS/maps/$(MAP_NAME).yaml $(TOOLS_ARGS)'
 
 # ЛР4: графики по журналу фильтра частиц
 mcl-plot:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo plot_mcl_log.py $$SIM_WS/lr4_results/mcl.csv'
 
 # ЛР3: старт в правой полосе перед знаком STOP
-DRIVE_POSE = x_pose:=-1.4 y_pose:=-1.30 yaw:=0.0
+DRIVE_POSE = x_pose:=-0.95 y_pose:=-1.22 yaw:=0.0
 run-drive:
 	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=light $(DRIVE_POSE)'
-
-# ЛР3: YOLO + движение по разметке с остановками (параметры: DRIVE_ARGS="kp:=1.5 speed:=0.15")
-DRIVE_ARGS ?=
-drive:
-	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr3_drive.launch.py $(DRIVE_ARGS)'
 
 # ЛР3: журнал заезда (CSV + PNG в workspaces/sim_ws/lr3_results/)
 DURATION ?= 120
 drive-log:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo drive_logger.py --ros-args -p duration:=$(DURATION).0'
 
-# ЛР5: локализация + YOLO + движение по маршруту + карта объектов
-#   (параметры: SEARCH_ARGS="target:=pedestrian stop_on_target:=true lookahead:=0.5")
-SEARCH_ARGS ?=
-search:
-	docker exec $(TTY) -e TORCH_CPP_LOG_LEVEL=ERROR $(CONTAINER) bash -c '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr5_search.launch.py map:=$$SIM_WS/maps/$(MAP_NAME).yaml $(SEARCH_ARGS)'
+# ЛР5: карта, журналы маршрута и объектов, RViz2; узлы запускает студент своим launch-файлом
+lr5-tools:
+	$(ROS_EXEC) '$(ROS_ENV) && ros2 launch yahboomcar_gazebo lr5_tools.launch.py map:=$$SIM_WS/maps/$(MAP_NAME).yaml $(TOOLS_ARGS)'
 
 # ЛР5: рисунок и показатели (workspaces/sim_ws/lr5_results/lr5.png)
 search-plot:
 	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo plot_lr5.py $$SIM_WS/lr5_results $$SIM_WS/maps/$(MAP_NAME).yaml'
 
-# Архив для реального робота MicroROS-Pi5: скрипты узлов, веса и robot.sh (запуск в контейнере робота)
-ROBOT_SCRIPTS = vision_detector_node.py lane_follower_node.py drive_logger.py particle_filter_node.py \
-                mcl_core.py mcl_student.py route_follower_node.py object_mapper_node.py lr5_core.py lr5_student.py \
-                check_student.py real_robot_bridge.py plot_mcl_log.py plot_lr5.py
+# Архив для реального робота MicroROS-Pi5: пакет студента, веса и robot.sh (запуск в контейнере робота)
+STUDENT_PKG ?= yahboom_basics
+PKG_DIR = workspaces/sim_ws/src
 robot-pack:
-	@rm -rf build_robot && mkdir -p build_robot/robot_labs/scripts build_robot/robot_labs/weights
+	@test -d $(PKG_DIR)/$(STUDENT_PKG)/$(STUDENT_PKG) || { echo "Нет пакета $(PKG_DIR)/$(STUDENT_PKG). Другой пакет: make robot-pack STUDENT_PKG=имя"; exit 1; }
+	@rm -rf build_robot && mkdir -p build_robot/robot_labs/scripts
 	@cp workspaces/robot/robot.sh build_robot/robot_labs/
-	@cd workspaces/sim_ws/src/yahboomcar_gazebo/scripts && cp $(ROBOT_SCRIPTS) ../../../../../build_robot/robot_labs/scripts/
-	@cp weights/best.pt build_robot/robot_labs/weights/
+	@cp -R $(PKG_DIR)/$(STUDENT_PKG)/$(STUDENT_PKG) $(PKG_DIR)/yahboomcar_gazebo/yahboomcar_tools weights build_robot/robot_labs/
+	@cd $(PKG_DIR)/yahboomcar_gazebo/scripts && cp drive_logger.py map_publisher.py mcl_monitor.py search_monitor.py plot_mcl_log.py plot_lr5.py real_robot_bridge.py $(CURDIR)/build_robot/robot_labs/scripts/
+	@echo $(STUDENT_PKG) > build_robot/robot_labs/package_name
+	@find build_robot -name __pycache__ -prune -exec rm -rf {} +
 	@COPYFILE_DISABLE=1 tar --no-xattrs -czf robot_labs.tar.gz -C build_robot robot_labs && rm -rf build_robot
 	@echo "Готово: robot_labs.tar.gz. Скопируйте на робота: scp robot_labs.tar.gz pi@<IP робота>:~/"
-
-# Автотест заготовок студента: make check LAB=lr4 (mcl_student.py) или LAB=lr5 (lr5_student.py)
-LAB ?= lr4
-check:
-	$(ROS_EXEC) '$(ROS_ENV) && ros2 run yahboomcar_gazebo check_student.py $(LAB) $(CHECK_ARGS)'
-
-# Окно отладки координатора (рамки, зона интереса, ошибка)
-drive-view:
-	$(ROS_EXEC) '$(ROS_ENV) && ros2 run rqt_image_view rqt_image_view /lane/debug_image'
 
 # Клавиатурное управление роботом
 teleop:
@@ -196,7 +167,7 @@ teleop:
 
 # Вход в терминал контейнера
 shell:
-	docker exec $(TTY) $(CONTAINER) bash
+	$(DOCKER_EXEC) bash
 
 # Удаление временных .bak файлов
 clean:
