@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ЛР4: графики по журналу фильтра частиц (CSV из particle_filter_node.py).
+"""ЛР4: графики по журналу фильтра частиц (CSV из mcl_monitor.py).
 
   ros2 run yahboomcar_gazebo plot_mcl_log.py /ros2_ws/sim_ws/lr4_results/mcl.csv
 Создаёт рядом PNG: траектории (эталон / MCL / одометрия) и ошибку во времени.

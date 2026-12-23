@@ -4,8 +4,8 @@ import sys, glob, os, cv2, numpy as np
 
   ros2 run yahboomcar_gazebo show_yolo_labels.py <папка датасета> <выходной PNG>
 """
-d = sys.argv[1]; out = sys.argv[2]; names = ['Markup', 'stop', 'speed', 'ped_sign', 'works', 'light', 'ped']
-cols = [(0,200,0),(0,0,255),(255,0,0),(255,128,0),(0,128,255),(0,255,255),(255,0,255)]
+d = sys.argv[1]; out = sys.argv[2]; names = ['Markup', 'stop', 'speed', 'ped_sign', 'works', 'light', 'ped', 'zebra']
+cols = [(0,200,0),(0,0,255),(255,0,0),(255,128,0),(0,128,255),(0,255,255),(255,0,255),(255,255,0)]
 tiles = []
 for lab in sorted(glob.glob(f'{d}/labels/*/*.txt')):
     rows = [l.split() for l in open(lab)]

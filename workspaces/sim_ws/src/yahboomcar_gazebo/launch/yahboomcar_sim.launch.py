@@ -72,7 +72,7 @@ def generate_launch_description():
     pkg_gazebo = get_package_share_directory('yahboomcar_gazebo')
     declare_world = DeclareLaunchArgument('world', default_value=os.path.join(pkg_gazebo, 'worlds', 'smart_city.world'))
     declare_x = DeclareLaunchArgument('x_pose', default_value='-0.8')
-    declare_y = DeclareLaunchArgument('y_pose', default_value='-1.05')
+    declare_y = DeclareLaunchArgument('y_pose', default_value='-1.22')
     declare_yaw = DeclareLaunchArgument('yaw', default_value='0.0')
     declare_robot_model = DeclareLaunchArgument(
         'robot_model', default_value='detailed',

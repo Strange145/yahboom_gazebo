@@ -24,7 +24,7 @@ class DriveLogger(Node):
         self.declare_parameter('duration', 120.0)
         self.declare_parameter('out', '/ros2_ws/sim_ws/lr3_results/drive')
         # Нижняя прямая трассы: x в этом диапазоне, центр правой полосы y = lane_y
-        self.declare_parameter('straight_x', [-1.5, 0.9])
+        self.declare_parameter('straight_x', [-0.9, 0.6])
         self.declare_parameter('lane_y', -1.22)
         self.state = ''
         self.rows = []
@@ -43,8 +43,8 @@ class DriveLogger(Node):
         stops = [b for a, b in zip(rows, rows[1:]) if b[3] == 'stop' and a[3] != 'stop']
         lost = sum(1 for a, b in zip(rows, rows[1:]) if b[3] == 'lost' and a[3] != 'lost')
         x0, x1 = self.get_parameter('straight_x').value
-        ys = [r[2] for r in rows if x0 <= r[1] <= x1 and r[3] == 'lane']
         lane_y = self.get_parameter('lane_y').value
+        ys = [r[2] for r in rows if x0 <= r[1] <= x1 and abs(r[2] - lane_y) < 0.35 and r[3] == 'lane']
         dev = [y - lane_y for y in ys]
         mean = sum(dev) / len(dev) if dev else float('nan')
         std = math.sqrt(sum((d - mean) ** 2 for d in dev) / len(dev)) if dev else float('nan')
@@ -80,8 +80,9 @@ class DriveLogger(Node):
         sim = True
         try:
             tex = os.path.join(get_package_share_directory('yahboomcar_gazebo'),
-                               'models/smart_city_track/materials/textures/track_tex.png')
-            ax.imshow(plt.imread(tex), extent=(-2.1, 2.1, -1.6, 1.6))
+                               'models/smart_city_track/materials/textures/track_tex.jpg')
+            # текстура повёрнута на 90°: так её кладёт на трассу Gazebo
+            ax.imshow(plt.imread(tex).swapaxes(0, 1)[:, ::-1], extent=(-2.1, 2.1, -1.6, 1.6))
         except Exception:
             sim = False                 # реальный робот: подложки нет, масштаб по траектории
         for st, color in STATE_COLORS.items():

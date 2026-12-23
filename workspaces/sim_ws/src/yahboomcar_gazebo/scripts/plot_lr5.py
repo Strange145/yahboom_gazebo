@@ -79,7 +79,7 @@ def main():
             ax.plot(tx, ty, 'x', color=c, ms=9, mew=2)
             ax.plot([x, tx], [y, ty], ':', color=c)
         print(f'{o["class"]:20s} ({x:+.2f}, {y:+.2f})  наблюдений {o["hits"]:>3}  '
-              f'истинный {o["true_model"] or "-":18s} ошибка {float(o["error_m"]) * 100:.0f} см  [{o.get("votes", "")}]')
+              f'истинный {o["true_model"] or "-":18s} ошибка {float(o["error_m"]) * 100:.0f} см')
     if objects:
         errs = [float(o['error_m']) for o in objects if o['error_m'] != 'nan']
         if errs:

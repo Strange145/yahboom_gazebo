@@ -1,6 +1,134 @@
-material RoadSign/Stop { technique { pass { texture_unit { texture sign_stop.png } } } }
-material RoadSign/Speed60 { technique { pass { texture_unit { texture sign_60.png } } } }
-material RoadSign/Speed40 { technique { pass { texture_unit { texture sign_40.png } } } }
-material RoadSign/Speed20 { technique { pass { texture_unit { texture sign_20.png } } } }
-material RoadSign/Pedestrian { technique { pass { texture_unit { texture sign_pedestrian.png } } } }
-material RoadSign/Brick { technique { pass { texture_unit { texture sign_brick.png } } } }
+material RoadSign/Stop
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture sign_stop.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/Speed60
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture sign_60.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/Speed40
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture sign_40.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/Speed20
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture sign_20.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/RoadWorks
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture sign_works.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/BackRound
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture back_round.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/BackOctagon
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture back_octagon.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/BackTriangle
+{
+  technique
+  {
+    pass
+    {
+      alpha_rejection greater 128
+      texture_unit
+      {
+        texture back_triangle.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material RoadSign/Pedestrian
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture sign_pedestrian.png
+        filtering trilinear
+      }
+    }
+  }
+}

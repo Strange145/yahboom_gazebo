@@ -1,0 +1,44 @@
+material City/FacadeA
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture facade_a.png
+        filtering trilinear
+      }
+    }
+  }
+}
+material City/FacadeB
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture facade_b.png
+        filtering trilinear
+      }
+    }
+  }
+}
+// Текстура длиной около 1 м повторяется вдоль стены
+material City/Barrier
+{
+  technique
+  {
+    pass
+    {
+      texture_unit
+      {
+        texture city_wall.png
+        filtering trilinear
+        scale 0.25 1
+      }
+    }
+  }
+}

@@ -140,8 +140,11 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.85 0.85 0.85 1</ambient>
-            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <script>
+              <uri>model://city/materials/scripts</uri>
+              <uri>model://city/materials/textures</uri>
+              <name>City/Barrier</name>
+            </script>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -177,8 +180,11 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.85 0.85 0.85 1</ambient>
-            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <script>
+              <uri>model://city/materials/scripts</uri>
+              <uri>model://city/materials/textures</uri>
+              <name>City/Barrier</name>
+            </script>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -214,8 +220,11 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.85 0.85 0.85 1</ambient>
-            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <script>
+              <uri>model://city/materials/scripts</uri>
+              <uri>model://city/materials/textures</uri>
+              <name>City/Barrier</name>
+            </script>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -251,8 +260,11 @@
             </box>
           </geometry>
           <material>
-            <ambient>0.85 0.85 0.85 1</ambient>
-            <diffuse>0.85 0.85 0.85 1</diffuse>
+            <script>
+              <uri>model://city/materials/scripts</uri>
+              <uri>model://city/materials/textures</uri>
+              <name>City/Barrier</name>
+            </script>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -262,7 +274,7 @@
     </model>
     <model name="b_top">
       <static>1</static>
-      <pose>0.95 0.55 0.15 0 -0 0</pose>
+      <pose>0.95 0.45 0.15 0 -0 0</pose>
       <link name="l">
         <pose>0 0 0 0 -0 0</pose>
         <collision name="c">
@@ -286,14 +298,30 @@
           </surface>
         </collision>
         <visual name="v">
+          <pose>0 0 0 0 0 0</pose>
           <geometry>
             <box>
               <size>0.36 0.26 0.3</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.35 0.28 0.28 1</ambient>
-            <diffuse>0.45 0.35 0.35 1</diffuse>
+            <script>
+              <uri>model://city/materials/scripts</uri>
+              <uri>model://city/materials/textures</uri>
+              <name>City/FacadeA</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="roof">
+          <pose>0 0 0.155 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.38 0.28 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.33 0.33 0.35 1</ambient>
+            <diffuse>0.33 0.33 0.35 1</diffuse>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -303,7 +331,7 @@
     </model>
     <model name="b_bot">
       <static>1</static>
-      <pose>0.95 -0.55 0.12 0 -0 0</pose>
+      <pose>0.98 -0.54 0.12 0 -0 0</pose>
       <link name="l">
         <pose>0 0 0 0 -0 0</pose>
         <collision name="c">
@@ -327,14 +355,30 @@
           </surface>
         </collision>
         <visual name="v">
+          <pose>0 0 0 0 0 0</pose>
           <geometry>
             <box>
               <size>0.36 0.2 0.24</size>
             </box>
           </geometry>
           <material>
-            <ambient>0.25 0.32 0.4 1</ambient>
-            <diffuse>0.3 0.38 0.48 1</diffuse>
+            <script>
+              <uri>model://city/materials/scripts</uri>
+              <uri>model://city/materials/textures</uri>
+              <name>City/FacadeB</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="roof">
+          <pose>0 0 0.125 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.38 0.22 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.33 0.33 0.35 1</ambient>
+            <diffuse>0.33 0.33 0.35 1</diffuse>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -344,7 +388,7 @@
     </model>
     <model name="bus_stop">
       <static>1</static>
-      <pose>-1.45 0.65 0.14 0 -0 0</pose>
+      <pose>-0.95 0.66 0.14 0 -0 0.0</pose>
       <link name="b">
         <pose>0 0 0 0 -0 0</pose>
         <collision name="c">
@@ -402,7 +446,7 @@
     </model>
     <model name="ped_1">
       <static>1</static>
-      <pose>0.95 -0.26 0 0 -0 0</pose>
+      <pose>1.72 -0.29 0 0 -0 0.0</pose>
       <link name="b">
         <pose>0 0 0.065 0 -0 0</pose>
         <collision name="c">
@@ -426,16 +470,30 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="coat">
+          <pose>0 0 0.0175 0 0 0</pose>
           <geometry>
             <cylinder>
               <radius>0.022</radius>
-              <length>0.09</length>
+              <length>0.055</length>
             </cylinder>
           </geometry>
           <material>
-            <ambient>0.95 0.95 0.95 1</ambient>
-            <diffuse>0.95 0.95 0.95 1</diffuse>
+            <ambient>0.93 0.55 0.12 1</ambient>
+            <diffuse>0.93 0.55 0.12 1</diffuse>
+          </material>
+        </visual>
+        <visual name="legs">
+          <pose>0 0 -0.0375 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.017</radius>
+              <length>0.055</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.16 0.2 0.34 1</ambient>
+            <diffuse>0.16 0.2 0.34 1</diffuse>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -462,7 +520,7 @@
     </model>
     <model name="sign_stop_1">
       <static>1</static>
-      <pose>-0.25 -1.44 0 0 -0 3.14159</pose>
+      <pose>-0.25 -1.45 0 0 -0 3.14159</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -542,10 +600,11 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
@@ -556,6 +615,21 @@
             </script>
           </material>
         </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackOctagon</name>
+            </script>
+          </material>
+        </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
@@ -563,7 +637,7 @@
     </model>
     <model name="sign_speed_60">
       <static>1</static>
-      <pose>1.94 -0.85 0 0 0 -1.5708</pose>
+      <pose>-0.22 0.68 0 0 0 0</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -643,10 +717,11 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
@@ -657,6 +732,21 @@
             </script>
           </material>
         </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackRound</name>
+            </script>
+          </material>
+        </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
@@ -664,7 +754,7 @@
     </model>
     <model name="sign_speed_40">
       <static>1</static>
-      <pose>1.94 -0.05 0 0 0 -1.5708</pose>
+      <pose>1.96 0.12 0 0 0 -1.5708</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -744,10 +834,11 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
@@ -758,6 +849,21 @@
             </script>
           </material>
         </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackRound</name>
+            </script>
+          </material>
+        </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
@@ -765,7 +871,7 @@
     </model>
     <model name="sign_speed_20">
       <static>1</static>
-      <pose>1.94 0.75 0 0 0 -1.5708</pose>
+      <pose>1.785 1.085 0 0 0 -0.95993</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -845,10 +951,11 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
@@ -859,6 +966,21 @@
             </script>
           </material>
         </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackRound</name>
+            </script>
+          </material>
+        </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
@@ -866,7 +988,7 @@
     </model>
     <model name="sign_pedestrian_1">
       <static>1</static>
-      <pose>-0.32 -0.68 0 0 -0 3.14159</pose>
+      <pose>1.96 -0.62 0 0 -0 -1.5708</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -946,10 +1068,11 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
@@ -958,6 +1081,18 @@
               <uri>model://road_signs/materials/textures</uri>
               <name>RoadSign/Pedestrian</name>
             </script>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.47 0.49 0.5 1</ambient>
+            <diffuse>0.47 0.49 0.5 1</diffuse>
           </material>
         </visual>
         <self_collide>0</self_collide>
@@ -967,7 +1102,7 @@
     </model>
     <model name="sign_pedestrian_2">
       <static>1</static>
-      <pose>0.68 -0.33 0 0 -0 1.5708</pose>
+      <pose>0.76 -0.62 0 0 -0 -1.5708</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -1047,10 +1182,11 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
@@ -1061,6 +1197,18 @@
             </script>
           </material>
         </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.47 0.49 0.5 1</ambient>
+            <diffuse>0.47 0.49 0.5 1</diffuse>
+          </material>
+        </visual>
         <self_collide>0</self_collide>
         <enable_wind>0</enable_wind>
         <kinematic>0</kinematic>
@@ -1068,7 +1216,7 @@
     </model>
     <model name="sign_brick_1">
       <static>1</static>
-      <pose>0.68 0.35 0 0 0 -1.5708</pose>
+      <pose>-1.67 0.27 0 0 0 0.7854</pose>
       <link name="base">
         <pose>0 0 0.008 0 -0 0</pose>
         <visual name="v">
@@ -1148,17 +1296,498 @@
             </friction>
           </surface>
         </collision>
-        <visual name="v">
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
           <geometry>
             <box>
-              <size>0.005 0.06 0.06</size>
+              <size>0.0006 0.06 0.06</size>
             </box>
           </geometry>
           <material>
             <script>
               <uri>model://road_signs/materials/scripts</uri>
               <uri>model://road_signs/materials/textures</uri>
-              <name>RoadSign/Brick</name>
+              <name>RoadSign/RoadWorks</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackTriangle</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name="sign_pedestrian_3">
+      <static>1</static>
+      <pose>-0.6 -1.46 0 0 0 3.14159</pose>
+      <link name="base">
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="pole">
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="board">
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0006 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Pedestrian</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.47 0.49 0.5 1</ambient>
+            <diffuse>0.47 0.49 0.5 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name="sign_speed_40_2">
+      <static>1</static>
+      <pose>-1.3 0.51 0 0 0 0.34907</pose>
+      <link name="base">
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="pole">
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="board">
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0006 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Speed40</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackRound</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name="sign_speed_60_2">
+      <static>1</static>
+      <pose>-1.67 -1.17 0 0 0 2.35619</pose>
+      <link name="base">
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="pole">
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="board">
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0006 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/Speed60</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackRound</name>
+            </script>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+    </model>
+    <model name="sign_brick_2">
+      <static>1</static>
+      <pose>-1.91 -0.8 0 0 0 1.91986</pose>
+      <link name="base">
+        <pose>0 0 0.008 0 -0 0</pose>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.035</radius>
+              <length>0.016</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.9 0.9 0.9 1</ambient>
+            <diffuse>0.9 0.9 0.9 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="pole">
+        <pose>0 0 0.05 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="v">
+          <geometry>
+            <cylinder>
+              <radius>0.005</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.85 0.85 0.85 1</ambient>
+            <diffuse>0.85 0.85 0.85 1</diffuse>
+          </material>
+        </visual>
+        <self_collide>0</self_collide>
+        <enable_wind>0</enable_wind>
+        <kinematic>0</kinematic>
+      </link>
+      <link name="board">
+        <pose>0 0 0.11 0 -0 0</pose>
+        <collision name="c">
+          <geometry>
+            <box>
+              <size>0.005 0.06 0.06</size>
+            </box>
+          </geometry>
+          <max_contacts>10</max_contacts>
+          <surface>
+            <contact>
+              <ode />
+            </contact>
+            <bounce />
+            <friction>
+              <torsional>
+                <ode />
+              </torsional>
+              <ode />
+            </friction>
+          </surface>
+        </collision>
+        <visual name="face">
+          <pose>0.0022 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.0006 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/RoadWorks</name>
+            </script>
+          </material>
+        </visual>
+        <visual name="back">
+          <pose>-0.0005 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.06 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <script>
+              <uri>model://road_signs/materials/scripts</uri>
+              <uri>model://road_signs/materials/textures</uri>
+              <name>RoadSign/BackTriangle</name>
             </script>
           </material>
         </visual>
@@ -1169,7 +1798,7 @@
     </model>
     <model name="lamp_1">
       <static>1</static>
-      <pose>-1.3 -1.44 0 0 -0 1.5708</pose>
+      <pose>-1.05 -1.5 0 0 0 1.57080</pose>
       <link name="p">
         <pose>0 0 0.16 0 -0 0</pose>
         <collision name="c">
@@ -1248,7 +1877,7 @@
     </model>
     <model name="lamp_2">
       <static>1</static>
-      <pose>-1.94 -0.45 0 0 -0 0</pose>
+      <pose>-1.97 -0.45 0 0 -0 0.0</pose>
       <link name="p">
         <pose>0 0 0.16 0 -0 0</pose>
         <collision name="c">
@@ -1327,7 +1956,7 @@
     </model>
     <model name="lamp_3">
       <static>1</static>
-      <pose>-0.8 0.54 0 0 0 -1.5708</pose>
+      <pose>-0.7 0.58 0 0 0 -1.5708</pose>
       <link name="p">
         <pose>0 0 0.16 0 -0 0</pose>
         <collision name="c">
@@ -1406,7 +2035,7 @@
     </model>
     <model name="lamp_4">
       <static>1</static>
-      <pose>1.94 -1.3 0 0 -0 3.14159</pose>
+      <pose>1.72 -1.42 0 0 -0 2.35619</pose>
       <link name="p">
         <pose>0 0 0.16 0 -0 0</pose>
         <collision name="c">
@@ -1485,7 +2114,7 @@
     </model>
     <model name="lamp_5">
       <static>1</static>
-      <pose>1.94 0.4 0 0 -0 3.14159</pose>
+      <pose>1.97 0.45 0 0 -0 3.14159</pose>
       <link name="p">
         <pose>0 0 0.16 0 -0 0</pose>
         <collision name="c">
@@ -1564,7 +2193,7 @@
     </model>
     <model name="traffic_light_1">
       <static>0</static>
-      <pose>-0.54 -0.68 0 0 -0 1.5708</pose>
+      <pose>1.96 -0.4 0 0 -0 0.0</pose>
       <link name="housing">
         <pose>0 0 0.21 0 -0 0</pose>
         <inertial>
@@ -1837,7 +2466,7 @@
     </model>
     <model name="traffic_light_2">
       <static>0</static>
-      <pose>-0.18 0.54 0 0 -0 1.5708</pose>
+      <pose>-0.60 0.60 0 0 0 1.60570</pose>
       <link name="housing">
         <pose>0 0 0.21 0 -0 0</pose>
         <inertial>
@@ -2110,7 +2739,7 @@
     </model>
     <model name="traffic_light_3">
       <static>0</static>
-      <pose>1.22 -0.34 0 0 -0 0</pose>
+      <pose>0.76 -0.46 0 0 -0 0.0</pose>
       <link name="housing">
         <pose>0 0 0.21 0 -0 0</pose>
         <inertial>
@@ -2407,463 +3036,6 @@
       <elevation>0</elevation>
       <heading_deg>0</heading_deg>
     </spherical_coordinates>
-    <state world_name="smart_city">
-      <sim_time>54 165000000</sim_time>
-      <real_time>52 748176954</real_time>
-      <wall_time>1796756221 140739920</wall_time>
-      <iterations>23954</iterations>
-      <model name="b_bot">
-        <pose>0.688953 -0.779182 0.12 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="l">
-          <pose>0.688953 -0.779182 0.12 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="b_top">
-        <pose>0.95 0.55 0.15 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="l">
-          <pose>0.95 0.55 0.15 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="bus_stop">
-        <pose>-0.698193 0.643905 0.14 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="b">
-          <pose>-0.698193 0.643905 0.14 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="r">
-          <pose>-0.698193 0.563905 0.28 0.15 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="ground_plane">
-        <pose>0 0 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="link">
-          <pose>0 0 0 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="lamp_1">
-        <pose>-1.3 -1.44 -0 0 -0 1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="a">
-          <pose>-1.3 -1.41 0.32 -3.14159 1.57079 -1.57079</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="b">
-          <pose>-1.3 -1.385 0.315 0 -0 1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="p">
-          <pose>-1.3 -1.44 0.16 0 -0 1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="lamp_2">
-        <pose>-1.94 -0.45 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="a">
-          <pose>-1.91 -0.45 0.32 3.14159 1.57079 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="b">
-          <pose>-1.885 -0.45 0.315 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="p">
-          <pose>-1.94 -0.45 0.16 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="lamp_3">
-        <pose>-0.8 0.54 -0 0 0 -1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="a">
-          <pose>-0.8 0.51 0.32 3.14159 1.57079 1.57079</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="b">
-          <pose>-0.8 0.485 0.315 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="p">
-          <pose>-0.8 0.54 0.16 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="lamp_4">
-        <pose>1.94 -1.3 0 0 -0 3.14159</pose>
-        <scale>1 1 1</scale>
-        <link name="a">
-          <pose>1.91 -1.3 0.32 3.14159 1.57079 -3e-06</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="b">
-          <pose>1.885 -1.3 0.315 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="p">
-          <pose>1.94 -1.3 0.16 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="lamp_5">
-        <pose>1.94 0.4 0 0 -0 3.14159</pose>
-        <scale>1 1 1</scale>
-        <link name="a">
-          <pose>1.91 0.4 0.32 3.14159 1.57079 -3e-06</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="b">
-          <pose>1.885 0.4 0.315 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="p">
-          <pose>1.94 0.4 0.16 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="ped_1">
-        <pose>0.95 0.092073 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="b">
-          <pose>0.95 0.092073 0.065 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="h">
-          <pose>0.95 0.092073 0.125 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="perimeter_walls">
-        <pose>0 0 0 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="e">
-          <pose>2.15 0 0.2 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="n">
-          <pose>0 1.65 0.2 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="s">
-          <pose>0 -1.65 0.2 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="w">
-          <pose>-2.15 0 0.2 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_brick_1">
-        <pose>0.68 0.35 0 0 0 -1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>0.68 0.35 0.008 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>0.68 0.35 0.11 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>0.68 0.35 0.05 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_pedestrian_1">
-        <pose>-0.32 -0.68 0 0 -0 3.14159</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>-0.32 -0.68 0.008 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>-0.32 -0.68 0.11 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>-0.32 -0.68 0.05 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_pedestrian_2">
-        <pose>0.68 -0.33 0 0 -0 1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>0.68 -0.33 0.008 0 -0 1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>0.68 -0.33 0.11 0 -0 1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>0.68 -0.33 0.05 0 -0 1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_speed_20">
-        <pose>1.94 0.75 0 0 0 -1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>1.94 0.75 0.008 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>1.94 0.75 0.11 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>1.94 0.75 0.05 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_speed_40">
-        <pose>1.94 -0.05 0 0 0 -1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>1.94 -0.05 0.008 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>1.94 -0.05 0.11 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>1.94 -0.05 0.05 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_speed_60">
-        <pose>1.94 -0.85 0 0 0 -1.5708</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>1.94 -0.85 0.008 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>1.94 -0.85 0.11 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>1.94 -0.85 0.05 0 0 -1.5708</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="sign_stop_1">
-        <pose>-0.25 -1.44 0 0 -0 3.14159</pose>
-        <scale>1 1 1</scale>
-        <link name="base">
-          <pose>-0.25 -1.44 0.008 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="board">
-          <pose>-0.25 -1.44 0.11 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-        <link name="pole">
-          <pose>-0.25 -1.44 0.05 0 -0 3.14159</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="smart_city_track">
-        <pose>0 0 0.0025 0 -0 0</pose>
-        <scale>1 1 1</scale>
-        <link name="link">
-          <pose>0 0 0.0025 0 -0 0</pose>
-          <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="traffic_light_1">
-        <pose>-0.53854 -0.678475 0.005007 0.000141 5.3e-05 1.56308</pose>
-        <scale>1 1 1</scale>
-        <link name="green_link">
-          <pose>-0.533516 -0.678505 0.175006 -0.000141 -5.4e-05 -1.58004</pose>
-          <velocity>-1.2e-05 -0.000148 -1.2e-05 0.00087 -7.7e-05 0</velocity>
-          <acceleration>-0.014802 0.011718 -9.77424 -0.046872 -0.060174 1e-05</acceleration>
-          <wrench>-0.00074 0.000586 -0.488712 0 -0 0</wrench>
-        </link>
-        <link name="housing">
-          <pose>-0.53851 -0.678465 0.215007 0.000141 5.3e-05 1.56308</pose>
-          <velocity>-1.2e-05 -0.000183 -1.1e-05 0.00087 -6.6e-05 -2.6e-05</velocity>
-          <acceleration>5.2e-05 -4.1e-05 -9.77068 -3.5e-05 -0.007303 -1e-05</acceleration>
-          <wrench>0.002585 -0.002042 -488.534 0 -0 0</wrench>
-        </link>
-        <link name="red_link">
-          <pose>-0.533505 -0.678501 0.255006 0.000141 5.3e-05 1.56314</pose>
-          <velocity>-1.8e-05 -0.000218 -1.2e-05 0.00087 -7.7e-05 0</velocity>
-          <acceleration>-0.019664 0.015503 -9.77424 -0.046925 -0.060243 1e-05</acceleration>
-          <wrench>-0.000983 0.000775 -0.488712 0 -0 0</wrench>
-        </link>
-        <link name="yellow_link">
-          <pose>-0.533511 -0.678503 0.215006 -0.000141 -5.4e-05 -1.58004</pose>
-          <velocity>-1.5e-05 -0.000183 -1.2e-05 0.00087 -7.7e-05 0</velocity>
-          <acceleration>-0.01723 0.013609 -9.77424 -0.046879 -0.060183 1e-05</acceleration>
-          <wrench>-0.000861 0.00068 -0.488712 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="traffic_light_2">
-        <pose>-0.178734 0.539882 0.005005 3.4e-05 -9.4e-05 1.56067</pose>
-        <scale>1 1 1</scale>
-        <link name="green_link">
-          <pose>-0.173728 0.539815 0.175004 3.4e-05 -9.4e-05 1.56072</pose>
-          <velocity>9.8e-05 -0.000201 0.000202 0.001167 0.000608 0</velocity>
-          <acceleration>-0.070728 0.032146 -9.34386 -0.193772 -0.356869 -2.7e-05</acceleration>
-          <wrench>-0.003536 0.001607 -0.467193 0 -0 0</wrench>
-        </link>
-        <link name="housing">
-          <pose>-0.178727 0.539862 0.215004 3.4e-05 -9.4e-05 1.56067</pose>
-          <velocity>0.000135 -0.000245 0.000205 0.001153 0.000657 9.4e-05</velocity>
-          <acceleration>-0.049332 0.047513 -9.3446 -0.231373 -0.219358 -0.003278</acceleration>
-          <wrench>-2.4666 2.37567 -467.23 0 -0 0</wrench>
-        </link>
-        <link name="red_link">
-          <pose>-0.173726 0.539807 0.255004 -3.4e-05 9.4e-05 -1.58247</pose>
-          <velocity>0.000146 -0.000294 0.000202 0.001167 0.000608 0</velocity>
-          <acceleration>-0.099374 0.047619 -9.34386 -0.193728 -0.357016 -2.7e-05</acceleration>
-          <wrench>-0.004969 0.002381 -0.467193 0 -0 0</wrench>
-        </link>
-        <link name="yellow_link">
-          <pose>-0.173727 0.539811 0.215004 -3.4e-05 9.4e-05 -1.58247</pose>
-          <velocity>0.000122 -0.000248 0.000202 0.001167 0.000608 0</velocity>
-          <acceleration>-0.085045 0.039884 -9.34386 -0.193766 -0.35689 -2.7e-05</acceleration>
-          <wrench>-0.004252 0.001994 -0.467193 0 -0 0</wrench>
-        </link>
-      </model>
-      <model name="traffic_light_3">
-        <pose>1.21921 -0.341461 0.005007 0.000136 -6.5e-05 -0.000289</pose>
-        <scale>1 1 1</scale>
-        <link name="green_link">
-          <pose>1.21919 -0.346484 0.175006 0.000136 -6.5e-05 -0.000302</pose>
-          <velocity>-4e-05 -4.9e-05 1.9e-05 0.000298 -0.000228 0</velocity>
-          <acceleration>-0.002147 0.005432 -9.75844 -0.032894 2e-05 -2e-06</acceleration>
-          <wrench>-0.000107 0.000272 -0.487922 0 -0 0</wrench>
-        </link>
-        <link name="housing">
-          <pose>1.21919 -0.34149 0.215007 0.000136 -6.5e-05 -0.000289</pose>
-          <velocity>-4.9e-05 -6.3e-05 2.1e-05 0.000306 -0.000225 4.2e-05</velocity>
-          <acceleration>0.00114 0.00205 -9.7574 -0.008487 0.011042 -0.001613</acceleration>
-          <wrench>0.057021 0.10251 -487.87 0 -0 0</wrench>
-        </link>
-        <link name="red_link">
-          <pose>1.21919 -0.346495 0.255006 -0.000136 6.5e-05 3.1397</pose>
-          <velocity>-5.9e-05 -7.3e-05 1.9e-05 0.000298 -0.000228 0</velocity>
-          <acceleration>-0.002154 0.008077 -9.75844 -0.032914 6e-06 -2e-06</acceleration>
-          <wrench>-0.000108 0.000404 -0.487922 0 -0 0</wrench>
-        </link>
-        <link name="yellow_link">
-          <pose>1.21919 -0.34649 0.215006 -0.000136 6.5e-05 3.1397</pose>
-          <velocity>-5e-05 -6.1e-05 1.9e-05 0.000298 -0.000228 0</velocity>
-          <acceleration>-0.00215 0.006754 -9.75844 -0.032897 1.8e-05 -2e-06</acceleration>
-          <wrench>-0.000107 0.000338 -0.487922 0 -0 0</wrench>
-        </link>
-      </model>
-      <light name="sun">
-        <pose>0 0 10 0 -0 0</pose>
-      </light>
-    </state>
     <gui fullscreen="0">
       <camera name="user_camera">
         <pose>3.36963 -2.28742 1.38487 0 0.275643 2.35619</pose>

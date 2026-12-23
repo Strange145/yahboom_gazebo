@@ -6,9 +6,9 @@ material SmartCity/Track
     {
       texture_unit
       {
-        texture track_tex.png
+        texture track_tex.jpg
         filtering anistropic
-        max_anisotropy 16
+        max_anisotropy 8
       }
     }
   }
