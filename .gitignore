@@ -14,3 +14,7 @@ lr3_results/
 .obsidian/
 lr5_results/
 robot_labs.tar.gz
+
+# Методички хранятся локально
+workspaces/labs/
+workspaces/labs_word/

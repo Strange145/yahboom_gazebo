@@ -1,6 +1,6 @@
 # Yahboomcar ROS 2 Humble Simulation (Smart City)
 
-Симуляция робота Yahboomcar в Gazebo Classic (ROS 2 Humble, Docker) для лабораторных работ по интеллектуальной робототехнике. Работает на Mac с Apple Silicon и на ПК: со встроенной графикой, с видеокартой NVIDIA или без ускорения. Методички лежат в `workspaces/labs`.
+Симуляция робота Yahboomcar в Gazebo Classic (ROS 2 Humble, Docker) для лабораторных работ по интеллектуальной робототехнике. Работает на Mac с Apple Silicon и на ПК: со встроенной графикой, с видеокартой NVIDIA или без ускорения. Методички к лабораторным работам выдаёт преподаватель.
 
 ## Быстрый старт
 
