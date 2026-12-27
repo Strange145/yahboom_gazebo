@@ -29,7 +29,8 @@ def launch_setup(context, *args, **kwargs):
     install_dir = os.path.dirname(pkg_desc)
     gazebo_models_path = SetEnvironmentVariable(
         name='GAZEBO_MODEL_PATH',
-        value=[os.environ.get('GAZEBO_MODEL_PATH', ''), ':', install_dir, ':', os.path.join(pkg_gazebo, 'models'), ':', turtlebot3_models_path]
+        value=[os.environ.get('GAZEBO_MODEL_PATH', ''), ':', install_dir, ':', os.path.join(pkg_gazebo, 'models'), ':', turtlebot3_models_path,
+               ':/usr/share/gazebo-11/models']   # пол и солнце для сцены House
     )
 
     robot_description_config = xacro.process_file(xacro_file).toxml()

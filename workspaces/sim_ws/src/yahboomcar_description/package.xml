@@ -3,7 +3,7 @@
 <package format="3">
   <name>yahboomcar_description</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Модель робота Yahboom MicroROS-Pi5: URDF и меши</description>
   <maintainer email="yahboom@todo.todo">yahboom</maintainer>
   <license>TODO: License declaration</license>
 

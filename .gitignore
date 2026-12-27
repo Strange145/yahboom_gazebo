@@ -13,11 +13,15 @@ lr4_results/
 lr3_results/
 .obsidian/
 lr5_results/
+
+# Карты, построенные в ЛР4 (make map-save)
+workspaces/sim_ws/maps/
 robot_labs.tar.gz
 
 # Методички хранятся локально
 workspaces/labs/
 workspaces/labs_word/
+workspaces/lectures/
 
 # Решения лабораторных (только у преподавателя)
 workspaces/sim_ws/src/lab_solutions/

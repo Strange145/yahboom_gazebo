@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-import sys, glob, os, cv2, numpy as np
 """ЛР2: рисует рамки разметки поверх кадров датасета (проверка автоматической разметки).
 
   ros2 run yahboomcar_gazebo show_yolo_labels.py <папка датасета> <выходной PNG>
 """
+import sys, glob, cv2, numpy as np
+
 d = sys.argv[1]; out = sys.argv[2]; names = ['Markup', 'stop', 'speed', 'ped_sign', 'works', 'light', 'ped', 'zebra']
 cols = [(0,200,0),(0,0,255),(255,0,0),(255,128,0),(0,128,255),(0,255,255),(255,0,255),(255,255,0)]
 tiles = []

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"""Проверка симуляции: есть ли топики, приходят ли данные датчиков, едет ли робот."""
 import time
 import math
 import rclpy
@@ -16,7 +17,6 @@ class SimValidator(Node):
         self.odom_last = None
         self.joints_last = None
 
-        # Подписки на все сенсоры
         self.create_subscription(Float32, '/battery', lambda m: self.record('/battery', m), 10)
         self.create_subscription(Imu, '/imu', lambda m: self.record('/imu', m), 10)
         self.create_subscription(LaserScan, '/scan', lambda m: self.record('/scan', m), 10)
@@ -25,7 +25,6 @@ class SimValidator(Node):
         self.create_subscription(Odometry, '/odom_raw', self.odom_cb, 10)
         self.create_subscription(JointState, '/joint_states', self.joint_cb, 10)
 
-        # Паблишеры для проверки управления
         self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.s1_pub = self.create_publisher(Int32, '/servo_s1', 10)
         self.s2_pub = self.create_publisher(Int32, '/servo_s2', 10)
@@ -53,10 +52,9 @@ def main():
     rclpy.init()
     node = SimValidator()
 
-    print("\n=== 1. Сбор данных с топиков (3 сек) ===")
+    print("\nТопики")
     spin_for(node, 3.0)
 
-    # Проверка наличия подписчиков на командные топики
     topics_dict = dict(node.get_topic_names_and_types())
     required_topics = [
         '/battery', '/beep', '/cmd_vel', '/imu', '/odom_raw',
@@ -76,41 +74,39 @@ def main():
             print(f"  [FAIL] {fail_msg}")
 
     for t in required_topics:
-        check(t in topics_dict, f"Топик {t} существует {topics_dict.get(t)}", f"Топик {t} НЕ найден!")
+        check(t in topics_dict, f"Топик {t} существует {topics_dict.get(t)}", f"Топик {t} не найден")
 
-    print("\n=== 2. Проверка валидности данных сенсоров ===")
+    print("\nДанные датчиков")
     bat = node.received.get('/battery')
     check(bat is not None and 9.0 <= bat.data <= 13.0,
-          f"/battery валиден: {bat.data:.2f} V" if bat else "",
+          f"/battery: {bat.data:.2f} V" if bat else "",
           "Нет данных или неверный вольтаж в /battery")
 
     imu = node.received.get('/imu')
     az = imu.linear_acceleration.z if imu else 0.0
     check(imu is not None and math.isfinite(az) and 5.0 <= az <= 12.0,
-          f"/imu валиден: accel.z = {az:.2f} m/s^2",
-          f"/imu невалиден или нет данных (accel.z = {az})")
+          f"/imu: accel.z = {az:.2f} m/s^2",
+          f"/imu: нет данных или неверное ускорение (accel.z = {az})")
 
     scan = node.received.get('/scan')
     valid_ranges = [r for r in scan.ranges if scan.range_min < r < scan.range_max] if scan else []
     check(len(valid_ranges) > 50,
-          f"/scan валиден: {len(valid_ranges)}/{len(scan.ranges) if scan else 0} лучей видят стены (мин. дист: {min(valid_ranges):.2f} м)" if valid_ranges else "",
+          f"/scan: {len(valid_ranges)}/{len(scan.ranges) if scan else 0} лучей видят стены (мин. дист: {min(valid_ranges):.2f} м)" if valid_ranges else "",
           "/scan пуст или лидар не видит препятствий")
 
     img = node.received.get('/image_raw')
     non_zero_px = sum(img.data[:1000]) if img else 0
     check(img is not None and img.width == 320 and img.height == 240 and non_zero_px > 0,
-          f"/image_raw валиден: {img.width}x{img.height}, encoding={img.encoding}" if img else "",
-          "/image_raw невалиден или полностью чёрный кадр")
+          f"/image_raw: {img.width}x{img.height}, encoding={img.encoding}" if img else "",
+          "/image_raw: нет данных или чёрный кадр")
 
-    print("\n=== 3. Тест приводов (/cmd_vel -> /odom_raw и /servo_s1,2 -> /joint_states) ===")
-    # Тест пищалки
+    print("\nДвижение и сервоприводы")
     node.beep_pub.publish(UInt16(data=1))
 
-    # Тест сервоприводов (поворачиваем на 45 и 120 градусов)
     node.s1_pub.publish(Int32(data=45))
     node.s2_pub.publish(Int32(data=120))
 
-    # Тест движения вперед
+    # Вперёд 1,5 с
     twist = Twist()
     twist.linear.x = 0.25
     end_move = time.time() + 1.5
@@ -118,7 +114,7 @@ def main():
         node.cmd_pub.publish(twist)
         rclpy.spin_once(node, timeout_sec=0.05)
 
-    # Останавливаем робота и возвращаем камеру в центр (90 град)
+    # Стоп, камера прямо
     node.cmd_pub.publish(Twist())
     node.s1_pub.publish(Int32(data=90))
     node.s2_pub.publish(Int32(data=90))
@@ -139,12 +135,10 @@ def main():
     else:
         j1 = node.joints_last.get('jq1_Joint', 0.0) if node.joints_last else 0.0
         check(abs(j1) > 0.05 or '/joint_states' in node.received,
-              f"Состояние джоинтов /joint_states публикуется (jq1={j1:.2f} rad)",
+              f"/joint_states публикуется (jq1={j1:.2f} rad)",
               "Нет данных в /joint_states")
 
-    print(f"\n==========================================")
-    print(f"ИТОГО: пройдено {passed} из {total} проверок")
-    print(f"==========================================\n")
+    print(f"\nИТОГО: пройдено {passed} из {total} проверок")
 
     node.destroy_node()
     rclpy.shutdown()

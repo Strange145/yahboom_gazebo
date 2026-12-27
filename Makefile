@@ -31,7 +31,15 @@ ROS_ENV = $(ENV_PATHS); source /opt/ros/humble/setup.bash && source $$SIM_WS/ins
 # Без адреса D-Bus окна Qt (Gazebo, RViz2, rqt) в docker exec зависают при запуске, поэтому шина отключена
 DOCKER_EXEC = docker exec $(TTY) -e DBUS_SESSION_BUS_ADDRESS=disabled: $(CONTAINER)
 ROS_EXEC = $(DOCKER_EXEC) bash -c
-SIM_LAUNCH = ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py
+# Закрытое окно терминала не останавливает симуляцию в контейнере, и два запуска одновременно управляют
+# светофорами. Поэтому перед стартом прошлая симуляция завершается.
+SIM_PROC = "bin/[r]os2 launch yahboomcar_gazebo yahboomcar_sim"
+SIM_STOP = pkill -INT -f $(SIM_PROC); \
+           for i in 1 2 3 4 5 6 7 8 9 10; do pgrep -f $(SIM_PROC) >/dev/null || break; sleep 1; done; \
+           pkill -9 -f $(SIM_PROC); pkill -9 -x gzserver; pkill -9 -x gzclient; \
+           pkill -9 -f "[r]obot_state_publisher/robot_state_publisher"; \
+           pkill -9 -f "lib/yahboomcar_gazebo/[m]icroros_sim_bridge"
+SIM_LAUNCH = { $(SIM_STOP); ros2 launch yahboomcar_gazebo yahboomcar_sim.launch.py
 HOUSE_WORLD = world:=/opt/ros/humble/share/turtlebot3_gazebo/worlds/turtlebot3_house.world x_pose:=-2.0 y_pose:=-0.5 yaw:=0.0
 COLCON_ARGS = --symlink-install --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
 
@@ -73,25 +81,25 @@ builds:
 
 # Симуляция Smart City с окном Gazebo (ROBOT_MODEL=detailed|light)
 run:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=$(ROBOT_MODEL)'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=$(ROBOT_MODEL); }'
 
 # То же с упрощённой моделью
 run-light:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=light'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=light; }'
 
 # Без окна Gazebo (быстрый режим для алгоритмов и датасета)
 run-headless:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) gui:=false robot_model:=$(ROBOT_MODEL)'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) gui:=false robot_model:=$(ROBOT_MODEL); }'
 
 run-headless-light:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) gui:=false robot_model:=light'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) gui:=false robot_model:=light; }'
 
 # Yahboom в сцене TurtleBot3 House
 run-house:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) $(HOUSE_WORLD) robot_model:=$(ROBOT_MODEL)'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) $(HOUSE_WORLD) robot_model:=$(ROBOT_MODEL); }'
 
 run-house-light:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) $(HOUSE_WORLD) robot_model:=light'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) $(HOUSE_WORLD) robot_model:=light; }'
 
 # Просмотр изображений (по умолчанию - кадры с рамками от узла детектора)
 VIEW_TOPIC ?= /yolo/image_annotated
@@ -109,7 +117,7 @@ dataset-check:
 
 # RViz2 для просмотра топиков и детекций
 rviz:
-	$(ROS_EXEC) '$(ROS_ENV) && rviz2'
+	$(ROS_EXEC) '$(ROS_ENV) && rviz2 --ros-args -p use_sim_time:=true'
 
 # ЛР4, часть 1: построение карты SLAM Toolbox
 slam:
@@ -132,7 +140,7 @@ mcl-plot:
 # ЛР3: старт в правой полосе перед знаком STOP
 DRIVE_POSE = x_pose:=-0.95 y_pose:=-1.22 yaw:=0.0
 run-drive:
-	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=light $(DRIVE_POSE)'
+	$(ROS_EXEC) '$(ROS_ENV) && $(SIM_LAUNCH) robot_model:=light $(DRIVE_POSE); }'
 
 # ЛР3: журнал заезда (CSV + PNG в workspaces/sim_ws/lr3_results/)
 DURATION ?= 120
@@ -151,11 +159,16 @@ search-plot:
 STUDENT_PKG ?= yahboom_basics
 PKG_DIR = workspaces/sim_ws/src
 robot-pack:
-	@test -d $(PKG_DIR)/$(STUDENT_PKG)/$(STUDENT_PKG) || { echo "Нет пакета $(PKG_DIR)/$(STUDENT_PKG). Другой пакет: make robot-pack STUDENT_PKG=имя"; exit 1; }
+	@test -d $(PKG_DIR)/$(STUDENT_PKG)/$(STUDENT_PKG) || { \
+		echo "Нет пакета $(PKG_DIR)/$(STUDENT_PKG): его создают в ЛР1. Другой пакет: make robot-pack STUDENT_PKG=имя"; \
+		echo "Пакеты с узлами в $(PKG_DIR):"; \
+		for d in $(PKG_DIR)/*; do n=$$(basename "$$d"); \
+			case "$$n" in yahboomcar_*) ;; *) if [ -d "$$d/$$n" ]; then echo "  $$n"; fi ;; esac; done; \
+		exit 1; }
 	@rm -rf build_robot && mkdir -p build_robot/robot_labs/scripts
 	@cp workspaces/robot/robot.sh build_robot/robot_labs/
 	@cp -R $(PKG_DIR)/$(STUDENT_PKG)/$(STUDENT_PKG) $(PKG_DIR)/yahboomcar_gazebo/yahboomcar_tools weights build_robot/robot_labs/
-	@cd $(PKG_DIR)/yahboomcar_gazebo/scripts && cp drive_logger.py map_publisher.py mcl_monitor.py search_monitor.py plot_mcl_log.py plot_lr5.py real_robot_bridge.py $(CURDIR)/build_robot/robot_labs/scripts/
+	@cd $(PKG_DIR)/yahboomcar_gazebo/scripts && cp drive_logger.py map_publisher.py mcl_monitor.py search_monitor.py plot_mcl_log.py plot_lr5.py real_robot_bridge.py check_sensors.py $(CURDIR)/build_robot/robot_labs/scripts/
 	@echo $(STUDENT_PKG) > build_robot/robot_labs/package_name
 	@find build_robot -name __pycache__ -prune -exec rm -rf {} +
 	@COPYFILE_DISABLE=1 tar --no-xattrs -czf robot_labs.tar.gz -C build_robot robot_labs && rm -rf build_robot

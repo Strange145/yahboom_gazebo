@@ -20,7 +20,7 @@ setup(
     zip_safe=True,
     maintainer='yahboom',
     maintainer_email='yahboom@todo.todo',
-    description='TODO: Package description',
+    description='Модель робота Yahboom MicroROS-Pi5: URDF и меши',
     license='TODO: License declaration',
     tests_require=['pytest'],
     entry_points={

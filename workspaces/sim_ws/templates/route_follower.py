@@ -19,7 +19,8 @@ from tf2_ros import Buffer, TransformListener
 
 # Короткий отрезок для проверки; составьте свой маршрут
 PARAMS = {'route': '-0.8,-1.22 0.3,-1.22', 'loop': False, 'speed': 0.12, 'lookahead': 0.30, 'max_angular': 1.2,
-          'obstacle_distance': 0.20, 'stop_on_target': False}
+          'obstacle_distance': 0.20, 'stop_on_target': False,
+          'wait_detector': False}         # True: стоять, пока детектор не загрузил модель
 
 
 class RouteFollower(Node):
@@ -36,6 +37,7 @@ class RouteFollower(Node):
         self.index = 0                   # номер ближайшей к роботу точки маршрута
         self.front = math.inf            # расстояние до препятствия впереди, м
         self.found = None                # текст из /objects/found
+        self.ready = not self.wait_detector
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
@@ -45,6 +47,7 @@ class RouteFollower(Node):
         self.pub_path.publish(self.path_message(corners))
         self.create_subscription(LaserScan, '/scan', self.on_scan, qos_profile_sensor_data)
         self.create_subscription(String, '/objects/found', self.on_found, 10)
+        self.create_subscription(String, '/yolo/detections', self.on_detections, 10)
         self.create_timer(0.1, self.step)
 
     @staticmethod
@@ -60,6 +63,9 @@ class RouteFollower(Node):
 
     def on_found(self, msg):
         self.found = msg.data
+
+    def on_detections(self, msg):
+        self.ready = True
 
     def on_scan(self, msg):
         # TODO: наименьшая дальность в секторе впереди робота (как в ЛР1) -> self.front
@@ -86,7 +92,12 @@ class RouteFollower(Node):
 
     def step(self):
         pose = self.robot_pose()
-        state, v, omega = ('wait: нет TF map -> base_footprint', 0.0, 0.0) if pose is None else self.control(*pose)
+        if pose is None:
+            state, v, omega = 'wait: нет TF map -> base_footprint', 0.0, 0.0
+        elif not self.ready:
+            state, v, omega = 'wait: нет /yolo/detections', 0.0, 0.0
+        else:
+            state, v, omega = self.control(*pose)
         cmd = Twist()
         cmd.linear.x, cmd.angular.z = float(v), float(omega)
         self.pub.publish(cmd)

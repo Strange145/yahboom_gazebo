@@ -2266,10 +2266,10 @@
           </material>
         </visual>
         <collision name="base_c">
-          <pose>0 0 -0.2 0 -0 0</pose>
+          <pose>0 0 -0.196 0 -0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.045</radius>
+              <radius>0.035</radius>
               <length>0.02</length>
             </cylinder>
           </geometry>
@@ -2334,6 +2334,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2388,6 +2390,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2442,6 +2446,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2539,10 +2545,10 @@
           </material>
         </visual>
         <collision name="base_c">
-          <pose>0 0 -0.2 0 -0 0</pose>
+          <pose>0 0 -0.196 0 -0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.045</radius>
+              <radius>0.035</radius>
               <length>0.02</length>
             </cylinder>
           </geometry>
@@ -2607,6 +2613,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2661,6 +2669,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2715,6 +2725,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2812,10 +2824,10 @@
           </material>
         </visual>
         <collision name="base_c">
-          <pose>0 0 -0.2 0 -0 0</pose>
+          <pose>0 0 -0.196 0 -0 0</pose>
           <geometry>
             <cylinder>
-              <radius>0.045</radius>
+              <radius>0.035</radius>
               <length>0.02</length>
             </cylinder>
           </geometry>
@@ -2880,6 +2892,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2934,6 +2948,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>
@@ -2988,6 +3004,8 @@
             <upper>1e+16</upper>
           </limit>
           <dynamics>
+            <damping>0.1</damping>
+            <friction>0.05</friction>
             <spring_reference>0</spring_reference>
             <spring_stiffness>0</spring_stiffness>
           </dynamics>

@@ -4,13 +4,13 @@
 
 
 
-<!-- Подключаем нетронутый URDF производителя -->
+<!-- URDF производителя без изменений -->
 
 <xacro:include filename="$(find yahboomcar_description)/urdf/MicroROS.urdf" />
 
 
 
-<!-- Корневой плоский фрейм (требуется для API навигации и patrol.py) -->
+<!-- base_footprint: проекция робота на пол, от неё считаются одометрия и навигация -->
 
 <link name="base_footprint" />
 
@@ -26,7 +26,7 @@
 
 
 
-<!-- Фрейм камеры на подвесе -->
+<!-- Камера на подвесе -->
 
 <link name="camera_link" />
 
@@ -42,7 +42,7 @@
 
 
 
-<!-- Настройка скольжения Mecanum-колес в Gazebo -->
+<!-- Трение колёс -->
 
 <gazebo reference="zq_Link"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
 
@@ -54,7 +54,7 @@
 
 
 
-<!-- API движения: подписка на /cmd_vel, публикация /odom и TF (odom -> base_footprint) -->
+<!-- Движение: /cmd_vel -> /odom_raw и TF odom -> base_footprint -->
 
 <gazebo>
 
@@ -86,7 +86,7 @@
 
 
 
-<!-- API состояния джоинтов: /joint_states -->
+<!-- Углы шарниров: /joint_states -->
 
 <gazebo>
 
@@ -118,7 +118,7 @@
 
 
 
-<!-- API лидара: /scan -->
+<!-- Лидар: /scan -->
 
 <gazebo reference="radar_Link">
 
@@ -181,7 +181,7 @@
 
 
 
-<!-- API IMU: /imu/data -->
+<!-- IMU: /imu -->
 
 <gazebo reference="imu_Link">
 
@@ -208,7 +208,7 @@
 </gazebo>
 
 
-<!-- API RGB камеры (эмуляция usb_cam: /image_raw и /camera_info) -->
+<!-- Камера: /image_raw и /camera_info, как у драйвера usb_cam -->
 <gazebo reference="camera_link">
   <sensor name="usb_cam" type="camera">
     <update_rate>15.0</update_rate>
@@ -237,7 +237,7 @@
 
 
 
-<!-- Аппаратный интерфейс ros2_control для сервоприводов -->
+<!-- Сервоприводы камеры через ros2_control -->
 <ros2_control name="GazeboSystem" type="system">
   <hardware>
     <plugin>gazebo_ros2_control/GazeboSystem</plugin>
@@ -273,7 +273,7 @@
 
 
 
-<!-- Контрастная расцветка для яркого освещения AutoRace -->
+<!-- Цвета деталей -->
 <gazebo reference="base_link"><material>Gazebo/Grey</material></gazebo>
 <gazebo reference="zq_Link"><material>Gazebo/FlatBlack</material></gazebo>
 <gazebo reference="yq_Link"><material>Gazebo/FlatBlack</material></gazebo>

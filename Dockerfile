@@ -33,7 +33,7 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 # Скрипт запуска рабочего стола XFCE4 и веб-доступа noVNC (порт 8080), без хранителя экрана
-RUN printf '#!/bin/bash\nexport DISPLAY=:1\nrm -f /tmp/.X1-lock /tmp/.X11-unix/X1\nXvfb :1 -screen 0 1600x900x24 &\nsleep 1\ndbus-launch --exit-with-session startxfce4 &\nx11vnc -display :1 -nopw -forever -shared -rfbport 5900 &\nwebsockify --web=/usr/share/novnc/ 8080 localhost:5900 &\nexec bash\n' > /start_vnc.sh && \
+RUN printf '#!/bin/bash\nexport DISPLAY=:1\nrm -f /tmp/.X1-lock /tmp/.X11-unix/X1\nXvfb :1 -screen 0 1600x900x24 &\nsleep 1\ndbus-launch --exit-with-session startxfce4 &\n(sleep 20; xset s off) &\nx11vnc -display :1 -nopw -forever -shared -rfbport 5900 &\nwebsockify --web=/usr/share/novnc/ 8080 localhost:5900 &\nexec bash\n' > /start_vnc.sh && \
     chmod +x /start_vnc.sh && \
     rm -f /etc/xdg/autostart/*screensaver*.desktop
 
