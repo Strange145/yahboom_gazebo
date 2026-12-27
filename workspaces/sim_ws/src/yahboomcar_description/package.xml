@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Модель робота Yahboom MicroROS-Pi5: URDF и меши</description>
   <maintainer email="yahboom@todo.todo">yahboom</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Not specified by Yahboom</license>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

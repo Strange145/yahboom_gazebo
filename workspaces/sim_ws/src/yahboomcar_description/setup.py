@@ -21,7 +21,7 @@ setup(
     maintainer='yahboom',
     maintainer_email='yahboom@todo.todo',
     description='Модель робота Yahboom MicroROS-Pi5: URDF и меши',
-    license='TODO: License declaration',
+    license='Not specified by Yahboom',
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [

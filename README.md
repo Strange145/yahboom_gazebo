@@ -88,3 +88,13 @@ make run-house ROBOT_MODEL=light
 ```
 
 Light-модель находится в `workspaces/sim_ws/src/yahboomcar_gazebo/urdf/yahboomcar_light.urdf.xacro` и нагружает компьютер заметно меньше. Камера light-модели (320×240, 15 кадров/с) публикует те же `/image_raw` и `/camera_info`, что и detailed-модель; подвес с сервоприводами есть только в detailed-модели.
+
+## Лицензия
+
+Код проекта распространяется по лицензии [MIT](LICENSE). Она не распространяется на чужие материалы:
+
+| Файлы | Чьи | Лицензия |
+|---|---|---|
+| `workspaces/sim_ws/src/yahboomcar_description` (модель робота: URDF и меши) | [Yahboom](https://github.com/YahboomTechnology/MicroROS-Car-Pi5) | производителем не указана, права принадлежат Yahboom |
+| `yahboomcar_description/test/*.py` (шаблоны ROS 2) | Open Source Robotics Foundation | Apache 2.0 |
+| веса YOLO: `weights/*.pt`, `yahboomcar_gazebo/weights/best.pt` | обучены в этом проекте с помощью [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics) | AGPL-3.0 |
